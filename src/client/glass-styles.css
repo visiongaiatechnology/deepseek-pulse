@@ -582,3 +582,98 @@
     height: 35px;
   }
 }
+
+/* Brand signature at the very top, separated from the instrument surfaces. */
+.dsp-credit-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 4px 9px;
+}
+
+.dsp-credit-row .dsp-credit-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dsp-hairline));
+}
+
+.dsp-credit-row .dsp-credit-rule:last-child {
+  transform: scaleX(-1);
+}
+
+.dsp-credit-row .dsp-credit-link {
+  flex: none;
+  border-radius: 3px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.dsp-credit-row .dsp-credit-link:hover {
+  color: var(--dsw-alias-label-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--dsp-accent);
+  text-underline-offset: 2px;
+}
+
+.dsp-credit-row .dsp-credit-link:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Ledger sections are glass sheets as well, but without backdrop blur. */
+.dsp-inline .dsp-section.dsp-ledger-card {
+  margin-top: 13px;
+  padding: 13px 13px 12px;
+  border-color: var(--dsp-glass-border);
+  border-radius: 18px;
+}
+
+.dsp-inline .dsp-ledger-card .dsp-section-kicker {
+  color: color-mix(in srgb, var(--dsw-alias-label-secondary) 74%, var(--dsp-accent));
+}
+
+.dsp-inline .dsp-ledger-card .dsp-section-head {
+  margin-bottom: 2px;
+}
+
+.dsp-inline .dsp-model-section .dsp-model-list {
+  margin-top: 9px;
+}
+
+/* The fine print about prices, rules and scope gets its own glass note card. */
+.dsp-inline .dsp-footer.dsp-notes {
+  margin-top: 13px;
+  padding: 13px 13px 12px;
+  border-radius: 18px;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.dsp-inline .dsp-footer.dsp-notes p {
+  position: relative;
+  padding-left: 10px;
+}
+
+.dsp-inline .dsp-footer.dsp-notes p::before {
+  position: absolute;
+  top: 0.62em;
+  left: 1px;
+  width: 3px;
+  height: 3px;
+  content: '';
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 62%, transparent);
+}
+
+.dsp-inline .dsp-footer.dsp-notes p:first-child {
+  color: color-mix(in srgb, var(--dsw-alias-label-primary) 82%, var(--dsw-alias-label-secondary));
+  font-weight: 500;
+}
+
+.dsp-inline .dsp-footer.dsp-notes p + p {
+  margin-top: 4px;
+}

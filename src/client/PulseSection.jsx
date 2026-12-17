@@ -28,7 +28,7 @@ function PricedUsage({ totals, lang, t }) {
   const missTokens = priced.uncachedInputTokens + priced.cacheWriteTokens;
   const activeModels = ['flash', 'pro'].filter((key) => totals.byModel[key].calls > 0);
   return (
-    <section className="dsp-section" aria-label={t('usage.title')}>
+    <section className="dsp-section dsp-ledger-card dsp-glass" aria-label={t('usage.title')}>
       <div className="dsp-section-head">
         <span className="dsp-section-kicker">{t('usage.title')}</span>
         {activeModels.length === 1 && (
@@ -100,7 +100,7 @@ function ModelSplit({ totals, lang, t }) {
   // is reserved for sessions that actually mix Flash and Pro.
   if (rows.length < 2) return null;
   return (
-    <section className="dsp-section dsp-model-section" aria-label={t('cost.byModel')}>
+    <section className="dsp-section dsp-model-section dsp-ledger-card dsp-glass" aria-label={t('cost.byModel')}>
       <div className="dsp-section-head">
         <span className="dsp-section-kicker">{t('cost.byModel')}</span>
         <span className="dsp-section-meta">
@@ -130,7 +130,7 @@ function TariffTable({ peak, lang, t }) {
   ];
   const title = t('tariff.title', { period });
   return (
-    <section className="dsp-section" aria-label={title}>
+    <section className="dsp-section dsp-ledger-card dsp-glass" aria-label={title}>
       <div className="dsp-section-head">
         <span className="dsp-section-kicker">{title}</span>
         <span className="dsp-section-meta">{t('tariff.perMillion')}</span>
@@ -207,6 +207,18 @@ export function PulseSection({ useProjection, balanceStore, t }) {
         data-verified={calendarVerified ? 'true' : 'false'}
       >
         <div className="dsp-ambience" aria-hidden="true" />
+        <div className="dsp-credit-row">
+          <span className="dsp-credit-rule" aria-hidden="true" />
+          <a
+            className="dsp-credit-link"
+            href="https://visiongaiatechnology.de"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Designed by VisionGaiaTechnology
+          </a>
+          <span className="dsp-credit-rule" aria-hidden="true" />
+        </div>
         <section className="dsp-hero dsp-glass" aria-label={statusText}>
           <div className="dsp-hero-top">
             <span className="dsp-badge" data-state={state}>
@@ -292,7 +304,7 @@ export function PulseSection({ useProjection, balanceStore, t }) {
         {hasPriced && <ModelSplit totals={totals} lang={lang} t={t} />}
         <TariffTable peak={schedule.peak} lang={lang} t={t} />
 
-        <footer className="dsp-footer">
+        <footer className="dsp-footer dsp-notes dsp-glass">
           <p>{t('footer.prices', { date: formatCalendarDate(DEEPSEEK_TARIFF.verifiedOn, lang) })}</p>
           <p>{t('footer.rules')}</p>
           <p>{t('footer.scope')}</p>
@@ -300,16 +312,6 @@ export function PulseSection({ useProjection, balanceStore, t }) {
             {calendarVerified
               ? t('footer.calendar', { year: schedule.beijingYear })
               : t('footer.calendarMissing')}
-          </p>
-          <p className="dsp-credit">
-            <a
-              className="dsp-credit-link"
-              href="https://visiongaiatechnology.de"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Designed by VisionGaiaTechnology
-            </a>
           </p>
         </footer>
       </div>
