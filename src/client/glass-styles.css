@@ -677,3 +677,224 @@
 .dsp-inline .dsp-footer.dsp-notes p + p {
   margin-top: 4px;
 }
+
+/* 0.2.1 — compact calibration for the narrow session panel. */
+.dsp-inline {
+  padding: 4px 2px 3px;
+}
+
+.dsp-credit-row {
+  gap: 7px;
+  margin: 0 3px 7px;
+}
+
+.dsp-credit-row .dsp-credit-link {
+  font-size: 9.5px;
+  letter-spacing: 0.035em;
+}
+
+.dsp-inline .dsp-hero {
+  padding: 11px 12px 10px;
+  border-radius: 18px;
+}
+
+.dsp-hero-top {
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dsp-inline .dsp-hero .dsp-badge {
+  gap: 5px;
+  padding: 4px 9px 4px 8px;
+  font-size: 10.5px;
+}
+
+.dsp-hero-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.dsp-hero-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dsp-inline .dsp-next-time {
+  margin-top: 5px;
+  font-size: 18px;
+}
+
+.dsp-inline .dsp-next-sub {
+  margin-top: 4px;
+  font-size: 10.5px;
+}
+
+.dsp-inline .dsp-clockline {
+  margin-top: 8px;
+  padding-top: 7px;
+  font-size: 10px;
+}
+
+.dsp-inline .dsp-timeline {
+  margin-top: 8px;
+  padding: 9px 11px 8px;
+  border-radius: 15px;
+}
+
+.dsp-inline .dsp-timeline .dsp-section-kicker {
+  font-size: 9.5px;
+}
+
+.dsp-inline .dsp-rail {
+  height: 11px;
+  margin-top: 8px;
+}
+
+.dsp-inline .dsp-rail-labels {
+  margin-top: 5px;
+  font-size: 9.5px;
+}
+
+.dsp-inline .dsp-rule {
+  margin: 10px 4px 8px;
+}
+
+.dsp-inline .dsp-cost {
+  margin-top: 9px;
+  padding: 10px 12px 11px;
+  border-radius: 18px;
+}
+
+.dsp-inline .dsp-cost .dsp-amount {
+  margin: 7px 0 4px;
+  font-size: 34px;
+}
+
+.dsp-inline .dsp-cost .dsp-status-hint {
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.dsp-inline .dsp-cost .dsp-metric-row {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.dsp-inline .dsp-cost .dsp-metric {
+  gap: 2px;
+  padding-right: 10px;
+}
+
+.dsp-inline .dsp-cost .dsp-metric + .dsp-metric {
+  padding-left: 10px;
+}
+
+.dsp-inline .dsp-cost .dsp-metric span:first-child {
+  font-size: 9.5px;
+}
+
+.dsp-inline .dsp-cost .dsp-metric strong {
+  font-size: 15px;
+}
+
+.dsp-inline .dsp-cost .dsp-fine {
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.dsp-inline .dsp-balance.dsp-glass {
+  margin-top: 8px;
+  padding: 10px 11px 9px;
+  border-radius: 16px;
+}
+
+.dsp-inline .dsp-refresh {
+  min-height: 22px;
+  padding: 2px 8px;
+  font-size: 9.5px;
+}
+
+.dsp-inline .dsp-balance-main {
+  margin-top: 5px;
+}
+
+.dsp-inline .dsp-balance-main span {
+  font-size: 10px;
+}
+
+.dsp-inline .dsp-balance-main strong {
+  font-size: 21px;
+}
+
+.dsp-inline .dsp-balance-breakdown {
+  gap: 2px;
+  margin-top: 5px;
+  padding-top: 5px;
+}
+
+.dsp-inline .dsp-balance-row {
+  font-size: 10px;
+}
+
+.dsp-inline .dsp-section.dsp-ledger-card {
+  margin-top: 10px;
+  padding: 10px 11px 9px;
+  border-radius: 16px;
+}
+
+.dsp-inline .dsp-ledger-card .dsp-section-head {
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.dsp-inline .dsp-ledger-card .dsp-section-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.075em;
+}
+
+.dsp-inline .dsp-ledger-card .dsp-section-meta {
+  font-size: 9.5px;
+}
+
+.dsp-inline .dsp-ledger-card .dsp-table thead th {
+  padding-bottom: 4px;
+  font-size: 9px;
+}
+
+.dsp-inline .dsp-ledger-card .dsp-table tbody th,
+.dsp-inline .dsp-ledger-card .dsp-table tbody td {
+  padding: 4px 0;
+}
+
+.dsp-inline .dsp-footer.dsp-notes {
+  margin-top: 10px;
+  padding: 10px 11px 9px;
+  border-radius: 16px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dsp-inline .dsp-footer.dsp-notes p + p {
+  margin-top: 3px;
+}
+
+.dsp-pill {
+  padding: 1px 8px 2px;
+  border-radius: 9px;
+}
+
+@container (max-width: 285px) {
+  .dsp-inline .dsp-cost .dsp-amount {
+    font-size: 31px;
+  }
+
+  .dsp-inline .dsp-balance-main strong {
+    font-size: 19px;
+  }
+
+  .dsp-hero-mark {
+    width: 31px;
+    height: 31px;
+  }
+}

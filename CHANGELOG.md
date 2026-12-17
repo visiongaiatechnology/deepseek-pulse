@@ -4,6 +4,15 @@ All notable changes to DeepSeek Pulse are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-17
+
+### Changed
+
+- Compact Glass Pulse calibration for the narrow session panel: tighter glass
+  surfaces, smaller typography, lighter numbers, reduced radii and denser
+  ledger rows, so more of the instrument fits at a glance without losing the
+  visual hierarchy.
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed

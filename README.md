@@ -70,6 +70,8 @@ fine borders. Backdrop blur is limited to the focal readings; the ledger and
 fine-print cards keep their contrast with solid-translucent sheets. A
 `forced-colors` fallback, a no-`backdrop-filter` fallback and
 `prefers-reduced-motion` handling are included.
+The surfaces are calibrated for the narrow session panel with compact type,
+spacing and radii.
 
 ## Languages
 
@@ -310,7 +312,7 @@ a package name, a GitHub repository address, or a local directory path.
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm run check
-pnpm pack --out dist/deepseek-pulse-0.2.0.tgz
+pnpm pack --out dist/deepseek-pulse-0.2.1.tgz
 ```
 
 The tarball contains `index.js`, the prebuilt `client.js`, `src/`, all eight
@@ -320,7 +322,7 @@ are needed at runtime.
 
 ### Publication notes
 
-- The manifest is currently named `@local/deepseek-pulse` (version 0.2.0) and
+- The manifest is currently named `@local/deepseek-pulse` (version 0.2.1) and
   is not intended for a public npm release under this scope. For a
   registry/marketplace publication, rename the package to your own public scope
   and remove `private`.
@@ -346,8 +348,8 @@ To publish a release:
 1. Check that `CHANGELOG.md`, `package.json`, and the tag name use the same
    version.
 2. Run `git push origin main` and
-   `git tag -a v0.2.0 -m "DeepSeek Pulse 0.2.0"`, then
-   `git push origin v0.2.0`.
+   `git tag -a v0.2.1 -m "DeepSeek Pulse 0.2.1"`, then
+   `git push origin v0.2.1`.
 3. Check the CI and Release runs on GitHub.
 
 ## More from VisionGaiaTechnology
