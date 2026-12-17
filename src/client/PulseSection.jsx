@@ -289,6 +289,16 @@ export function PulseSection({ useProjection, balanceStore, t }) {
               ? t('footer.calendar', { year: schedule.beijingYear })
               : t('footer.calendarMissing')}
           </p>
+          <p className="dsp-credit">
+            <a
+              className="dsp-credit-link"
+              href="https://visiongaiatechnology.de"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Designed by VisionGaiaTechnology
+            </a>
+          </p>
         </footer>
       </div>
     </>

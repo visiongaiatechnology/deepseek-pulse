@@ -58,5 +58,17 @@ test('built browser module requires only React and its JSX runtime from the host
     [...bundle.matchAll(/require\(([^)]+)\)/g)].map((match) => JSON.parse(match[1])),
   );
   assert.deepEqual([...requested].sort(), ['react', 'react/jsx-runtime']);
-  assert.doesNotMatch(bundle, /https?:\/\/(?!www\.w3\.org)/);
+  const withoutBrandCredit = bundle.replaceAll('https://visiongaiatechnology.de', '');
+  assert.doesNotMatch(withoutBrandCredit, /https?:\/\/(?!www\.w3\.org)/);
+});
+
+test('branding credit links only to VisionGaiaTechnology and opens as a safe external link', async () => {
+  const source = await readFile(path.join(root, 'src/client/PulseSection.jsx'), 'utf8');
+  assert.match(source, /Designed by VisionGaiaTechnology/);
+  assert.match(source, /href="https:\/\/visiongaiatechnology\.de"/);
+  assert.match(source, /target="_blank"/);
+  assert.match(source, /rel="noopener noreferrer"/);
+
+  const bundle = await readFile(path.join(root, 'client.js'), 'utf8');
+  assert.equal((bundle.match(/https:\/\/visiongaiatechnology\.de/g) ?? []).length, 1);
 });

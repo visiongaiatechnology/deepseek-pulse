@@ -4,6 +4,27 @@ All notable changes to DeepSeek Pulse are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-17
+
+### Added
+
+- Footer credit **“Designed by VisionGaiaTechnology”** in the DeepSeek Pulse
+  section, linked to <https://visiongaiatechnology.de>. The brand signature is
+  kept in English across locales.
+- README overview of the GeDefense platform family across Linux, Windows,
+  Android, Android TV, and WordPress, with links to each repository.
+
+### Changed
+
+- README fully rewritten in English, with direct links to DeepSeek Harness and
+  the published GitHub repository.
+
+### Fixed
+
+- GitHub Actions workflows use `actions/checkout@v6.1.0` to support SHA-256
+  repositories. The release workflow also supports manual dispatch for an
+  existing release tag.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

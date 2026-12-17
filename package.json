@@ -1,6 +1,6 @@
 {
   "name": "@local/deepseek-pulse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "Apache-2.0",
   "description": "Shows DeepSeek peak-time status, estimated session costs including cache hits, and remaining balance in the dock and Session panel.",

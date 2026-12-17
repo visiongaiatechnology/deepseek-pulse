@@ -48,6 +48,8 @@ section, with a title, collapse toggle, and drag handle. It contains:
 - priced tokens split into cache miss, cache hit, and output,
 - a model note and, for mixed sessions, cost by Flash/Pro,
 - the currently applicable USD price list per 1 million tokens.
+- a footer credit **“Designed by VisionGaiaTechnology”**, linked to
+  <https://visiongaiatechnology.de>.
 
 The section scrolls inside the host panel; the panel toggle in the session
 header shows or hides the entire panel. The dock readout is no longer
@@ -253,7 +255,7 @@ pnpm run check
 `--ignore-scripts` is sufficient because the platform-specific esbuild binary
 is supplied as an optional dependency and no install script is needed.
 `pnpm run check` verifies JavaScript syntax, manifest, localization, and runs
-all 59 tests. After changes under `src/client/`, rebuild and commit
+all 60 tests. After changes under `src/client/`, rebuild and commit
 `client.js`.
 
 ## Installation in DeepSeek Harness
@@ -296,7 +298,7 @@ a package name, a GitHub repository address, or a local directory path.
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm run check
-pnpm pack --out dist/deepseek-pulse-0.1.0.tgz
+pnpm pack --out dist/deepseek-pulse-0.1.1.tgz
 ```
 
 The tarball contains `index.js`, the prebuilt `client.js`, `src/`, all eight
@@ -306,7 +308,7 @@ are needed at runtime.
 
 ### Publication notes
 
-- The manifest is currently named `@local/deepseek-pulse` (version 0.1.0) and
+- The manifest is currently named `@local/deepseek-pulse` (version 0.1.1) and
   is not intended for a public npm release under this scope. For a
   registry/marketplace publication, rename the package to your own public scope
   and remove `private`.
@@ -332,9 +334,24 @@ To publish a release:
 1. Check that `CHANGELOG.md`, `package.json`, and the tag name use the same
    version.
 2. Run `git push origin main` and
-   `git tag -a v0.1.0 -m "DeepSeek Pulse 0.1.0"`, then
-   `git push origin v0.1.0`.
+   `git tag -a v0.1.1 -m "DeepSeek Pulse 0.1.1"`, then
+   `git push origin v0.1.1`.
 3. Check the CI and Release runs on GitHub.
+
+## More from VisionGaiaTechnology
+
+DeepSeek Pulse is made by [VisionGaiaTechnology](https://visiongaiatechnology.de).
+Explore our other products:
+
+### The GeDefense Sovereign Fabric Across Platforms
+
+| Platform | Focus | Repository |
+|---|---|---|
+| **GeDefense Linux**  | Kernel eBPF/XDP, L7 WAF, Host XDR, `AP-0`–`AP-9` Anti-Spyware | [`visiongaiatechnology/gedefense`](https://github.com/visiongaiatechnology/gedefense) |
+| **GeDefense Windows** | Local sovereign Defender/ASR/WFP/App Control, MHX EDR & Evidence | [`visiongaiatechnology/gedefensewin`](https://github.com/visiongaiatechnology/gedefensewin) |
+| **GeDefense Android** | Local VPN enforcement, XDR/EDR correlation & encrypted evidence | [`visiongaiatechnology/gedefenseandroid`](https://github.com/visiongaiatechnology/gedefenseandroid) |
+| **GeDefense Android TV** | TV/Google TV loopback VPN, traffic map & Kinetic-Lite containment | [`visiongaiatechnology/gedefense_androidtv`](https://github.com/visiongaiatechnology/gedefense_androidtv) |
+| **GeDefense WordPress** | AGPL-3.0 WP security suite (ZEUS WAF, AEGIS, TRINITY XDR, HADES) | [`visiongaiatechnology/gedefensewp`](https://github.com/visiongaiatechnology/gedefensewp) |
 
 ## License
 
