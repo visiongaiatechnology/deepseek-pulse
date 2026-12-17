@@ -69,7 +69,7 @@ language that is not bundled, the normal DSH fallback to English applies.
 
 Plugin-manager metadata (title and description) is also available in all eight
 languages under `locale/`. `scripts/check-manifest.mjs` checks complete key and
-placeholder parity across all eight dictionaries; the tests add formatting and
+substitution-token parity across all eight dictionaries; the tests add formatting and
 language-selection checks.
 
 ## Cost model
