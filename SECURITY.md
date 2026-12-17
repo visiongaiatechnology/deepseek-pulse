@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are provided for the latest published `0.1.x` release on
+Security fixes are provided for the latest published `0.2.x` release on
 DeepSeek Harness `0.3.x`.
 
 ## Reporting a vulnerability

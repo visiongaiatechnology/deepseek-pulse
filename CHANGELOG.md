@@ -4,6 +4,23 @@ All notable changes to DeepSeek Pulse are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-17
+
+### Changed
+
+- **Glass Pulse redesign:** state-tinted ambient field, frosted tariff hero,
+  a new 24-hour rail sheet, large cost hero with a cache-hit meter, a separate
+  glass wallet slip, glass priced-token and list-price cards, a glass
+  price-notes card and a glass composer readout.
+- Moved **“Designed by VisionGaiaTechnology”** to the very top of the section.
+- Added `forced-colors` and no-`backdrop-filter` fallbacks, plus
+  `prefers-reduced-motion` handling for the live status dot and refresh
+  control.
+
+### Added
+
+- Cache-hit-rate progress bar based on the existing token totals.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added
