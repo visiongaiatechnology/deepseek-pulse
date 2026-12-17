@@ -23,7 +23,7 @@ export function BalanceSection({ balance, lang, t }) {
 
   return (
     <section
-      className="dsp-balance"
+      className="dsp-balance dsp-glass"
       aria-label={t('balance.title')}
       aria-busy={busy}
     >

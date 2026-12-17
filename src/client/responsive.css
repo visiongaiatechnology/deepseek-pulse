@@ -15,7 +15,32 @@
 }
 
 @media (forced-colors: active) {
+  .dsp-ambience {
+    display: none;
+  }
+
+  .dsp-inline .dsp-glass,
+  .dsp-inline .dsp-timeline,
+  .dsp-pill {
+    border: 1px solid ButtonText;
+    background: Canvas;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .dsp-hero-mark {
+    border: 1px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
   .dsp-refresh {
     border: 1px solid ButtonText;
+  }
+
+  .dsp-credit-link {
+    color: LinkText;
   }
 }

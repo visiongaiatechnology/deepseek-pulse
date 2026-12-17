@@ -19,6 +19,7 @@ import {
   formatUsd,
   resolveClientLanguage,
 } from './format.js';
+import { PulseMark } from './PulseMark.jsx';
 import styles from './styles.js';
 import { useDeepSeekBalance } from './useDeepSeekBalance.js';
 
@@ -188,6 +189,9 @@ export function PulseSection({ useProjection, balanceStore, t }) {
     ? priced.uncachedInputTokens + priced.cacheReadTokens + priced.cacheWriteTokens
     : 0;
   const hitRate = priced ? formatPercent(priced.cacheReadTokens, pricedInputTokens, lang) : null;
+  const hitRatePercent = priced && pricedInputTokens > 0
+    ? Math.max(0, Math.min(100, (priced.cacheReadTokens / pricedInputTokens) * 100))
+    : null;
   const nextLabel = schedule.nextIsPeak ? t('status.nextPeak') : t('status.nextOffPeak');
   const nextTransition = schedule.nextTransitionAt;
   const nextWhen = nextTransition === null ? null : formatLocalDateTime(nextTransition, lang);
@@ -202,15 +206,18 @@ export function PulseSection({ useProjection, balanceStore, t }) {
         data-state={state}
         data-verified={calendarVerified ? 'true' : 'false'}
       >
-        <div className="dsp-inline-top">
-          <span className="dsp-badge" data-state={state}>
-            <i className="dsp-status-dot" aria-hidden="true" />
-            {statusText}
-            {!calendarVerified && <span aria-hidden="true">*</span>}
-          </span>
-        </div>
-
-        <section className="dsp-hero" aria-label={statusText}>
+        <div className="dsp-ambience" aria-hidden="true" />
+        <section className="dsp-hero dsp-glass" aria-label={statusText}>
+          <div className="dsp-hero-top">
+            <span className="dsp-badge" data-state={state}>
+              <i className="dsp-status-dot" aria-hidden="true" />
+              {statusText}
+              {!calendarVerified && <span aria-hidden="true">*</span>}
+            </span>
+            <span className="dsp-hero-mark" aria-hidden="true">
+              <PulseMark size={26} />
+            </span>
+          </div>
           <div className="dsp-section-kicker">{nextLabel}</div>
           {nextWhen !== null && nextDuration !== null && nextTransition !== null ? (
             <>
@@ -238,7 +245,7 @@ export function PulseSection({ useProjection, balanceStore, t }) {
         <Timeline now={now} lang={lang} t={t} />
         <div className="dsp-rule" aria-hidden="true" />
 
-        <section className="dsp-cost" aria-label={t('cost.title')}>
+        <section className="dsp-cost dsp-glass" aria-label={t('cost.title')}>
           <div className="dsp-section-head">
             <span className="dsp-section-kicker">{t('cost.title')}</span>
             <span className="dsp-section-meta">{t('cost.note')}</span>
@@ -257,6 +264,11 @@ export function PulseSection({ useProjection, balanceStore, t }) {
                 <div className="dsp-metric">
                   <span>{t('cost.cacheHitRate')}</span>
                   <strong>{hitRate ?? '—'}</strong>
+                  {hitRatePercent !== null && (
+                    <span className="dsp-meter" aria-hidden="true">
+                      <i style={{ width: `${hitRatePercent}%` }} />
+                    </span>
+                  )}
                 </div>
               </div>
               <p className="dsp-fine">
@@ -272,8 +284,8 @@ export function PulseSection({ useProjection, balanceStore, t }) {
           ) : (
             <p className="dsp-hint">{t('cost.noUsage')}</p>
           )}
-          <BalanceSection balance={balance} lang={lang} t={t} />
         </section>
+        <BalanceSection balance={balance} lang={lang} t={t} />
 
         <UsageCaveats totals={totals} lang={lang} t={t} />
         {hasPriced && <PricedUsage totals={totals} lang={lang} t={t} />}
