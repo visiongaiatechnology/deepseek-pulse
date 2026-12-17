@@ -1,261 +1,248 @@
 # DeepSeek Pulse
 
-> **English summary:** DeepSeek Pulse is a local plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-> that shows DeepSeek peak/off-peak status, an estimated USD session cost
-> including cache hits, and the remaining DeepSeek account balance. Its UI is
-> available in all eight DSH languages. Install it directly from this GitHub
-> repository with **Plugins → Add plugin** and
-> `https://github.com/visiongaiatechnology/deepseek-pulse`; see
-> [Installation](#installation-in-deepseek-harness).
+DeepSeek Pulse is a local plugin bundle for
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH). It
+continuously shows the current DeepSeek tariff status, the token usage of the
+open session as a traceable USD cost estimate — including cache hits and the
+costs avoided through them — and, when a DeepSeek account is signed in, the
+remaining account balance.
 
-**Schnellstart:** In [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-**Plugins → Add plugin** öffnen, die Repository-Adresse
-`https://github.com/visiongaiatechnology/deepseek-pulse` eingeben und das
-Bundle aktivieren.
+The full breakdown is integrated as a dedicated **DeepSeek Pulse** section in
+the host's right-hand session panel (next to “Environment” and the running
+activities). There is no floating popup anymore; the compact entry below the
+composer remains as an always-visible summary.
 
-Lokales Plugin-Bundle für [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-(DSH). Es zeigt dauerhaft den
-aktuellen DeepSeek-Tarifstatus, die Token-Nutzung der geöffneten Sitzung als
-nachvollziehbare USD-Kostenschätzung – einschließlich Cache-Hits und der dadurch
-vermiedenen Kosten – und, sofern ein DeepSeek-Konto angemeldet ist, das
-verbleibende Kontoguthaben.
+**Quick start:** Open **Plugins → Add plugin** in
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), enter the
+repository address
+`https://github.com/visiongaiatechnology/deepseek-pulse`, and enable the
+bundle. See [Installation](#installation-in-deepseek-harness) for details.
 
-Die vollständige Auswertung ist als eigene Sektion **DeepSeek Pulse** in das
-rechte Sitzungs-Panel des Hosts eingebaut (neben „Umgebung“ und den laufenden
-Aktivitäten). Es gibt kein schwebendes Pop-up mehr; der schlanke Eintrag unter
-dem Composer bleibt als immer sichtbare Zusammenfassung erhalten.
+## Usage
 
-## Bedienung
-
-Im Composer-Dock steht rechts neben den eingebauten Statistik-Pills ein neuer,
-zweizeiliger Readout:
+In the composer dock, to the right of the built-in statistics pills, there is
+a new two-line readout:
 
 ```text
-Off-Peak · 0,4384 $
-Guthaben 0,96 $
+Off-peak · $0.4384
+Balance $0.96
 ```
 
-Die erste Zeile zeigt Tarifstatus und geschätzte Sitzungskosten, die zweite das
-verbleibende Guthaben. Der Status wird im Sekundentakt aktualisiert; Kosten und
-Guthaben folgen neuen Modellaufrufen. Guthabenaktualisierungen während laufender
-Nutzung werden gebündelt (höchstens einmal pro 15 Sekunden), damit nicht jeder
-Token-Event eine Platform-Abfrage auslöst. Beim Öffnen der Sitzungs-Panel-Sektion
-und per Schaltfläche „Aktualisieren“ wird sofort neu gelesen.
+The first line shows the tariff status and estimated session cost; the second
+line shows the remaining balance. The status updates once per second; costs
+and balance follow new model calls. Balance refreshes during active use are
+coalesced (at most once every 15 seconds), so not every token event triggers a
+Platform request. Opening the session-panel section and pressing
+**Refresh** read the balance immediately.
 
-Die Sektion **DeepSeek Pulse** sitzt im Sitzungs-Panel direkt nach „Umgebung“
-(`order: 50`) und wird vom Host wie jede andere Sektion mit Titel,
-Einklapp-Schalter und Drag-Griff gerendert. Sie enthält:
+The **DeepSeek Pulse** section sits in the session panel directly after
+“Environment” (`order: 50`) and is rendered by the host like any other
+section, with a title, collapse toggle, and drag handle. It contains:
 
-- aktuellen Status als Text-Badge (Peak-Zeit / Off-Peak),
-- nächste Tarifumstellung mit Countdown, Ortszeit und Peking-Zeit,
-- 24-Stunden-Tarifband mit Peak- und Off-Peak-Abschnitten,
-- geschätzte Sitzungskosten, Cache-Ersparnis, Cache-Hit-Rate und Aufrufmix,
-- DeepSeek-Guthaben mit Stand, Aktualisieren-Schaltfläche, Gesamtbetrag sowie
-  getrenntem Auflade- und Bonusguthaben,
-- bepreiste Tokens getrennt nach Cache-Miss, Cache-Hit und Output,
-- Modellhinweis; bei gemischten Sitzungen zusätzlich die Kosten nach Flash/Pro,
-- die aktuell gültige USD-Preisliste pro 1 Million Tokens.
+- the current status as a text badge (peak time / off-peak),
+- the next tariff change with countdown, local time, and Beijing time,
+- a 24-hour tariff rail with peak and off-peak intervals,
+- estimated session cost, cache savings, cache-hit rate, and call mix,
+- DeepSeek balance with timestamp, refresh button, total, and separate top-up
+  and bonus balance,
+- priced tokens split into cache miss, cache hit, and output,
+- a model note and, for mixed sessions, cost by Flash/Pro,
+- the currently applicable USD price list per 1 million tokens.
 
-Die Sektion ist im Host-Panel scrollbar; der Panel-Schalter im Sitzungskopf
-blendet das gesamte Panel ein oder aus. Der Dock-Readout ist nicht mehr
-anklickbar, sondern eine reine Statuszeile; sein Tooltip verweist auf die
-Sektion im Sitzungs-Panel. Ist der Feiertagskalender für das relevante Jahr
-nicht hinterlegt, tragen Status und Detailansicht einen `*` und weisen direkt
-bei Status und Kosten auf die vorläufige Einordnung hin. Nicht bepreiste Aufrufe
-werden sowohl in der Leiste als auch in der Sektion ausgewiesen.
+The section scrolls inside the host panel; the panel toggle in the session
+header shows or hides the entire panel. The dock readout is no longer
+clickable; it is a plain status line, and its tooltip points to the section in
+the session panel. If the holiday calendar for the relevant year is not
+bundled, status and detail views carry a `*` and point out the provisional
+classification right where they show status and cost. Unpriced calls are
+reported both in the dock and in the section.
 
-## Sprachen
+## Languages
 
-Die Oberfläche ist für alle acht im DSH-Client verfügbaren Sprachen lokalisiert:
-**中文, English, 日本語, Español, Français, Deutsch, Русский, Português**.
-Die Texte werden über den DSH-Locale-Dienst (`ctx.locale`) registriert und
-folgen dem aktiven Sprachwechsel automatisch, ohne Neuladen des Plugins.
-Zahlen, Währungen und Datums-/Zeitangaben werden zusätzlich mit `Intl` an die
-aktive Dokumentensprache angepasst, die der DSH-Locale-Dienst setzt. Für eine
-externe, nicht mitgelieferte Sprache greift der normale DSH-Fallback auf
-Englisch.
+The interface is localized for all eight languages available in the DSH
+client: **中文, English, 日本語, Español, Français, Deutsch, Русский, Português**.
+The texts are registered through the DSH locale service (`ctx.locale`) and
+follow the active language change automatically without reloading the plugin.
+Numbers, currencies, and dates/times are additionally adapted to the active
+document language set by the DSH locale service, using `Intl`. For an external
+language that is not bundled, the normal DSH fallback to English applies.
 
-Die Plugin-Manager-Metadaten (Titel und Beschreibung) liegen ebenfalls in allen
-acht Sprachen unter `locale/` vor. `scripts/check-manifest.mjs` prüft die
-vollständige Schlüssel- und Platzhalterparität aller acht Wörterbücher; die
-Tests ergänzen Formatierungs- und Sprachwahlprüfungen.
+Plugin-manager metadata (title and description) is also available in all eight
+languages under `locale/`. `scripts/check-manifest.mjs` checks complete key and
+placeholder parity across all eight dictionaries; the tests add formatting and
+language-selection checks.
 
-## Rechenmodell
+## Cost model
 
-DSH liefert die Nutzungsbuckets bereits disjunkt:
-`inputTokens` (Cache-Miss), `cacheReadTokens` (Cache-Hit),
-`cacheWriteTokens` und `outputTokens`. Das Plugin zählt Cache-Hit-Tokens
-deshalb nicht noch einmal als Input. Für DeepSeek wird
+DSH delivers usage buckets already disjointly:
+`inputTokens` (cache miss), `cacheReadTokens` (cache hit),
+`cacheWriteTokens`, and `outputTokens`. The plugin therefore does not count
+cache-hit tokens again as input. For DeepSeek, it calculates:
 
 ```text
-Kosten = (Input_uncached + Cache_Write) × Cache-Miss-Preis
-       + Cache_Read × Cache-Hit-Preis
-       + Output × Output-Preis
+cost = (input_uncached + cache_write) × cache_miss_price
+     + cache_read × cache_hit_price
+     + output × output_price
 ```
 
-gerechnet. `Cache_Write` wird konservativ wie Cache-Miss behandelt, weil die
-DeepSeek-API keinen separaten Cache-Write-Preis veröffentlicht. Die
-Cache-Ersparnis ist die Differenz zwischen tatsächlichen Kosten und dem
-Gegenwert, wenn alle Input-Tokens als Cache-Miss abgerechnet würden. Die
-Kosten je Bucket werden getrennt geführt, sodass die drei Tabellenzeilen
-zusammen wieder exakt die Gesamtkosten ergeben.
+`cache_write` is conservatively treated like a cache miss because the DeepSeek
+API does not publish a separate cache-write price. Cache savings are the
+difference between actual cost and what the usage would have cost if all input
+tokens had been billed as cache misses. The cost of each bucket is kept
+separately, so the three table rows again add up exactly to the total cost.
 
-Jeder Aufruf wird mit dem Tarif bewertet, der zum **im Sitzungslog
-protokollierten Abschlusszeitpunkt** galt – nicht mit dem Tarif beim Öffnen der
-Ansicht und nicht pauschal mit der aktuellsten Preistabelle. Die Projektion
-übernimmt die Ersetzungsregel des DSH-`tokenUsage`-Folds: Ein späteres Sample
-derselben `(turn, step)`-Position ersetzt das frühere; `llm/retry-started`
-schließt den Slot, sodass ein Retry eigenständig zählt. Beträge werden als
-ganzzahlige Nano-USD pro Token geführt, auf Additionsüberlauf geprüft und erst
-zur Anzeige gerundet. Sehr kleine positive Beträge unter einer Mikro-US-Dollar
-werden als `<…` statt fälschlich als null angezeigt.
+Each call is priced with the tariff that applied at the **completion time
+recorded in the session log** — not the tariff when the view is opened and not
+simply the most recent price sheet. The projection follows the replacement
+rules of the DSH `tokenUsage` fold: a later sample at the same `(turn, step)`
+position replaces the earlier one; `llm/retry-started` closes the slot so a
+retry counts on its own. Amounts are held as integer nano-USD per token, checked
+for addition overflow, and rounded only for display. Very small positive
+amounts below one micro-USD are shown as `<…` instead of falsely as zero.
 
-Bepreist werden ausschließlich die offiziellen Routen `deepseek-official` und
-`deepseek-account` sowie die dokumentierten Modellnamen:
+Only the official routes `deepseek-official` and `deepseek-account` and these
+documented model names are priced:
 
 - Flash: `deepseek-flash`, `deepseek-v4-flash`, `deepseek-v4-flash-vision-exp`
 - Pro: `deepseek-v4-pro`
 
-Andere Anbieter, unbekannte Modelle, Aufrufe vor Tarifbeginn und nicht
-attributierbare Samples werden als „nicht bepreist“ ausgewiesen und nie mit
-einem erfundenen Preis in die Summe aufgenommen.
+Other providers, unknown models, calls before the tariff period, and
+unattributable samples are reported as “unpriced” and are never included in the
+sum with an invented price.
 
-### Tarifstand und Historie (USD pro 1 Million Tokens)
+### Price snapshot and history (USD per 1 million tokens)
 
-Geprüft am **17.12.2026**. Seit **10.09.2026 04:00 UTC** gilt:
+Verified on **2026-12-17**. The following rates apply since
+**2026-09-10 04:00 UTC**:
 
-| Modell | Zeitraum | Cache-Hit | Cache-Miss | Output |
+| Model | Period | Cache hit | Cache miss | Output |
 |---|---|---:|---:|---:|
-| Flash | Off-Peak | 0,003 | 0,150 | 0,600 |
-| Flash | Peak | 0,006 | 0,300 | 1,200 |
-| Pro | Off-Peak | 0,022 | 0,660 | 1,980 |
-| Pro | Peak | 0,044 | 1,320 | 3,960 |
+| Flash | Off-peak | 0.003 | 0.150 | 0.600 |
+| Flash | Peak | 0.006 | 0.300 | 1.200 |
+| Pro | Off-peak | 0.022 | 0.660 | 1.980 |
+| Pro | Peak | 0.044 | 1.320 | 3.960 |
 
-Für Aufrufe zwischen **16.08.2026 16:00 UTC** und **10.09.2026 04:00 UTC**
-galt die ursprüngliche V4-Preistabelle; Pro war darin bereits identisch:
+For calls between **2026-08-16 16:00 UTC** and **2026-09-10 04:00 UTC**, the
+original V4 price sheet applied; Pro rates were already identical:
 
-| Modell | Zeitraum | Cache-Hit | Cache-Miss | Output |
+| Model | Period | Cache hit | Cache miss | Output |
 |---|---|---:|---:|---:|
-| Flash | Off-Peak | 0,007 | 0,220 | 0,660 |
-| Flash | Peak | 0,014 | 0,440 | 1,320 |
+| Flash | Off-peak | 0.007 | 0.220 | 0.660 |
+| Flash | Peak | 0.014 | 0.440 | 1.320 |
 
-Quellen:
+Sources:
 [DeepSeek API – Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing/),
-[V4-Pro GA / erste Peak-Preise](https://api-docs.deepseek.com/news/news260813/),
-[V4.1-Flash / Preissenkung ab 10.09.2026](https://api-docs.deepseek.com/news/news260910/),
-[Änderungsprotokoll (u. a. Fortbestand der Pro-Abrechnung)](https://api-docs.deepseek.com/updates/).
+[V4-Pro GA / first peak prices](https://api-docs.deepseek.com/news/news260813/),
+[V4.1-Flash / price reduction from 2026-09-10](https://api-docs.deepseek.com/news/news260910/),
+[change log (including continuity of Pro billing)](https://api-docs.deepseek.com/updates/).
 
-Peak-Zeit gilt montags bis freitags **09:00–12:00 und 14:00–18:00
-Peking-Zeit** (UTC+8), ausgenommen chinesische gesetzliche Feiertage. Alle
-übrigen Zeiten sind Off-Peak; Off-Peak kostet jeweils die Hälfte des
-Peak-Preises. Für 2026 sind die amtlichen Feiertagszeiträume eincompiliert:
-1.–3. Januar, 15.–23. Februar, 4.–6. April, 1.–5. Mai, 19.–21. Juni,
-25.–27. September und 1.–7. Oktober. Quelle:
-[Staatsrat der VR China – Mitteilung zu den Feiertagen 2026](https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm).
-Als Arbeitstage ausgewiesene Wochenendtage werden nicht zu Peak-Tagen, weil
-die DeepSeek-Regel ausdrücklich auf Montag–Freitag und nicht auf amtliche
-Arbeitstage abstellt.
+Peak time applies Monday through Friday, **09:00–12:00 and 14:00–18:00 Beijing
+time** (UTC+8), excluding Chinese statutory public holidays. All other times
+are off-peak; off-peak costs half the peak price. The official 2026 holiday
+ranges are compiled in: January 1–3, February 15–23, April 4–6, May 1–5,
+June 19–21, September 25–27, and October 1–7. Source:
+[State Council of the PRC – notice on 2026 public holidays](https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm).
+Weekend days designated as working days do not become peak days because the
+DeepSeek rule explicitly refers to Monday–Friday, not statutory working days.
 
-### Guthaben
+### Balance
 
-Das Guthaben stammt aus dem offiziellen DSH-Kontodienst
-(`ctx.remote.account.getBalance`) und wird ausschließlich für ein angemeldetes
-DeepSeek-Konto geliefert. Die Antwort kann Auflade- und Bonusguthaben in USD
-oder CNY enthalten. Das Plugin addiert die Kontingente je Währung exakt und
-zeigt die Summe sowie die positiven Einzelposten; Bonusguthaben werden nur bei
-positivem Stand separat ausgewiesen. Die Anzeige folgt derselben
-zwei-Dezimal-Regel wie die DSH-Kontoeinstellungen (abschneiden statt aufrunden,
-Beträge unter einem Cent als `<…`). Das Guthaben ist eine Kontostandsanzeige und
-wird nicht von der Kostenschätzung abgezogen. Der Dock-Readout und die
-Panel-Sektion teilen sich einen gemeinsamen, nicht persistierten Store, sodass
-dieselbe Antwort beide Oberflächen versorgt.
+The balance comes from the official DSH account service
+(`ctx.remote.account.getBalance`) and is only returned for a signed-in DeepSeek
+account. The response can contain top-up and bonus balances in USD or CNY. The
+plugin adds the amounts per currency exactly and shows the total plus the
+positive individual items; bonus balance is shown separately only when
+positive. The display follows the same two-decimal rule as the DSH account
+settings (truncate rather than round, amounts below one cent as `<…`). The
+balance is a statement of account and is not subtracted from the cost estimate.
+The dock readout and the panel section share a common, non-persisted store, so
+the same response feeds both surfaces.
 
-## Grenzen
+## Limitations
 
-- **Listenpreis-Schätzung, keine Abrechnung.** Freikontingente, Rabatte,
-  Steuern, Rundung der Rechnung und abweichende Preise eines
-  Drittanbieter-Endpunkts sind nicht enthalten. Die Anzeige rechnet in USD,
-  nicht in EUR.
-- Nur Modell-Tokenkosten. Separat abgerechnete Tool- oder Produkt-APIs
-  (zum Beispiel Search-/Fetch-API-Aufrufe der DSH-Webtools, OCR, TTS, ASR)
-  sind nicht Teil der Summe.
-- Der tatsächliche Abrechnungszeitpunkt eines Aufrufs kann vom protokollierten
-  Abschlusszeitpunkt abweichen. Ein Aufruf, der genau über eine Tarifgrenze
-  läuft, ist daher eine Schätzung.
-- Die Preisliste ist bewusst statisch und wird nicht aus dem Netz geladen.
-  Bei Preisänderungen muss `src/shared/tariff.js` aktualisiert werden.
-- Der Feiertagskalender ist für 2026 geprüft. Für spätere Jahre bleibt die
-  Wochentagsregel aktiv, wird aber als vorläufig markiert, bis
-  `src/shared/holiday-calendar.js` ergänzt ist.
-- Es werden nur bereits im Sitzungslog committete Nutzungssamples gezählt;
-  ein gerade laufender Request erscheint erst nach seinem Abschluss.
-- Guthaben ist nur mit angemeldetem DeepSeek-Konto verfügbar. Ein reiner
-  API-Key-Betrieb sieht an dieser Stelle keine Kontostandsanzeige. Die
-  Guthabenaktualisierung während vieler Aufrufe ist auf ein Intervall von
-  15 Sekunden gebündelt und kann daher kurzzeitig hinter dem tatsächlichen
-  Stand liegen; „Aktualisieren“ erzwingt eine neue Abfrage.
-- Die vollständige Auswertung erscheint nur im Chat-View, wenn das
-  Sitzungs-Panel sichtbar ist. In anderen Ansichten bleibt der Dock-Readout.
+- **List-price estimate, not a bill.** Free allowances, discounts, taxes,
+  invoice rounding, and different prices from a third-party endpoint are not
+  included. The display calculates in USD, not EUR.
+- Only model-token costs are included. Separately billed tool or product APIs
+  (for example Search/Fetch API calls of the DSH web tools, OCR, TTS, ASR) are
+  not part of the sum.
+- The actual billing time of a call can differ from the logged completion
+  time. A call that crosses a tariff boundary is therefore an estimate.
+- The price list is deliberately static and is not downloaded from the
+  network. When prices change, `src/shared/tariff.js` must be updated.
+- The holiday calendar is verified for 2026. For later years the weekday rule
+  remains active, but is marked provisional until
+  `src/shared/holiday-calendar.js` is updated.
+- Only usage samples already committed to the session log are counted; a
+  request that is still running appears only after it completes.
+- Balance is available only with a signed-in DeepSeek account. A pure API-key
+  setup does not see an account balance here. During heavy use, balance
+  refreshes are coalesced to an interval of 15 seconds and can therefore lag
+  briefly behind the actual value; **Refresh** forces a new request.
+- The full breakdown appears only in the chat view when the session panel is
+  visible. Other views keep the dock readout.
+- The dark theme is verified. The light theme has been checked against host
+  color-token contrast, and narrow/touch viewport layouts have not yet been
+  fully visually verified.
 
-## Datenschutz und Sicherheit
+## Privacy and security
 
-Das Plugin besitzt keine direkten Browser-Netzwerkprimitive (`fetch`,
-`XMLHttpRequest`, `WebSocket`), kein `eval`, keine HTML-Sinks und keinen
-Browser-Speicher. Das Browser-Modul lädt ausschließlich `react` und
-`react/jsx-runtime` aus der DSH-Modultabelle (kein `react-dom`-Portal mehr).
-Alle sichtbaren Texte laufen über die DSH-Lokalisierung; die Oberfläche
-verwendet ausschließlich die Alias-Farbtokens des Hosts.
+The plugin has no direct browser network primitives (`fetch`, `XMLHttpRequest`,
+`WebSocket`), no `eval`, no HTML sinks, and no browser storage. The browser
+module loads only `react` and `react/jsx-runtime` from the DSH module table (no
+`react-dom` portal anymore). All visible texts go through DSH localization;
+the interface uses only the host's alias color tokens.
 
-Für das Guthaben ruft das Plugin den offiziellen DSH-Remote
-`account/getBalance` über `ctx.remote.account.getBalance(...)` auf. Die
-Anfrage läuft über den lokalen DSH-Host; dieser hängt die Kontoberechtigung an
-und prüft die Zugriffsrechte. Das Plugin selbst liest keine Zugangsdaten und
-sieht nur die normalisierten Wallet-Daten der Antwort. Die von DSH erwarteten
-Client-Metadaten (`version`, `locale`, `timezoneOffsetSeconds`) werden über
-den vorhandenen `accountUi`-Dienst gebildet. Die Abfrage erfolgt beim Laden der
-Ansicht, beim Öffnen der Panel-Sektion, manuell sowie gebündelt nach neuen
-Nutzungsereignissen; sie enthält keine Prompt-Inhalte.
+For the balance, the plugin calls the official DSH Remote
+`account/getBalance` through `ctx.remote.account.getBalance(...)`. The request
+runs through the local DSH host, which attaches account authorization and
+enforces access rights. The plugin itself reads no credentials and only sees the
+normalized wallet data in the response. The client metadata expected by DSH
+(`version`, `locale`, `timezoneOffsetSeconds`) is produced through the existing
+`accountUi` service. The request runs when the view loads, when the panel
+section opens, on manual refresh, and coalesced after new usage events; it
+contains no prompt content.
 
-Die eigene Sitzungsprojektion `deepseekPulse` enthält nur Modellkürzel,
-Providerkennung der letzten Route, Tokenzahlen, Aufrufzähler und berechnete
-Nano-USD-Beträge. Es werden keine Prompt-Inhalte gespeichert.
+The plugin's own session projection `deepseekPulse` contains only model names,
+the provider identifier of the last route, token counts, call counters, and
+calculated nano-USD amounts. No prompt content is stored.
 
-## Aufbau
+## Repository layout
 
 ```text
-index.js                       Host-Einstieg, registriert die Projektion
-cordis.patch.yml               Bundle-Eintrag
-client.js                      gebautes Browser-Modul (nicht von Hand editieren)
-locale/                        Plugin-Manager-Metadaten (8 Sprachen)
-icon.svg                       eigenständige Pulse-Marke
-src/shared/tariff.js           zeitindizierte USD-Preise, Modell-/Provider-Allowlist
-src/shared/holiday-calendar.js Feiertage 2026 der VR China
-src/shared/peak-time.js        Peak-Erkennung, nächste Umstellung, 24h-Band
-src/host/usage.js              Event-Extraktion und Preisberechnung
-src/host/totals.js             unveränderliche Aggregation und Überlaufprüfung
-src/host/schemas.js            parse-Schemas für Projektion und Checkpoints
-src/host/projection.js         Session-Projection `deepseekPulse`
-src/client/index.jsx           Client-Einstieg, Guthaben-Remote, beide Slots
-src/client/dictionary.js       acht Locale-Wörterbücher, DSH-Namespace
-src/client/locales/*.js        75 UI-Texte je Sprache (zh, en, ja, es, fr, de, ru, pt)
-src/client/PulseDock.jsx       zweizeiliger Dock-Readout
-src/client/PulseSection.jsx    in die Seite eingebautes Sitzungs-Panel
-src/client/BalanceSection.jsx  Guthabenblock mit Aktualisieren/Fehlerzuständen
-src/client/balance.js          Validierung und exakte Guthabenformatierung
-src/client/balanceStore.js     gemeinsamer, getakteter Balance-Store
-src/client/useDeepSeekBalance.js  React-Bindung an den Balance-Store
-src/client/format.js           lokalisierte Zahlen-, Zeit- und Währungsformate
-src/client/styles*.css         modularisierte Darstellung (Host-Tokens)
-scripts/build-client.mjs       esbuild-Bundle für den Client-Loader
-scripts/check-manifest.mjs     Manifest-, Lokalisierungs- und Icon-Prüfung
-test/                          Node-Tests für Tarif, Kalender, Fold, Balance, Security
-dist/                          lokales Build-Ausgabeverzeichnis (nicht versioniert)
+index.js                       Host entry, registers the projection
+cordis.patch.yml               Bundle entry
+client.js                      built browser module (do not edit by hand)
+locale/                        plugin-manager metadata (8 languages)
+icon.svg                       original Pulse mark
+src/shared/tariff.js           time-indexed USD prices, model/provider allowlist
+src/shared/holiday-calendar.js 2026 PRC public holidays
+src/shared/peak-time.js        peak detection, next transition, 24h rail
+src/host/usage.js              event extraction and price calculation
+src/host/totals.js             immutable aggregation and overflow check
+src/host/schemas.js            parse schemas for projection and checkpoints
+src/host/projection.js         session projection `deepseekPulse`
+src/client/index.jsx           client entry, balance Remote, both slots
+src/client/dictionary.js       eight locale dictionaries, DSH namespace
+src/client/locales/*.js        75 UI texts per language (zh, en, ja, es, fr, de, ru, pt)
+src/client/PulseDock.jsx       two-line dock readout
+src/client/PulseSection.jsx    session panel embedded in the page
+src/client/BalanceSection.jsx  balance block with refresh/error states
+src/client/balance.js          validation and exact balance formatting
+src/client/balanceStore.js     shared, coalesced balance store
+src/client/useDeepSeekBalance.js  React binding to the balance store
+src/client/format.js           localized number, time, and currency formats
+src/client/styles*.css         modular styling (host tokens)
+scripts/build-client.mjs       esbuild bundle for the client loader
+scripts/check-manifest.mjs     manifest, locale, and icon checks
+test/                          Node tests for tariff, calendar, fold, balance, security
+dist/                          local build output directory (not versioned)
 ```
 
-Die Quellcodedateien bleiben jeweils unter 500 Zeilen; der gebündelte
-`client.js` ist ein generiertes Artefakt.
+Each authored source file stays below 500 lines; the bundled `client.js` is a
+generated artifact.
 
-## Entwicklung und Aktualisierung
+## Development and updating
 
 ```powershell
 pnpm install --frozen-lockfile --ignore-scripts
@@ -263,47 +250,47 @@ pnpm run build
 pnpm run check
 ```
 
-`--ignore-scripts` ist ausreichend, weil das plattformspezifische
-esbuild-Binary als optionale Abhängigkeit geliefert wird und kein
-Installationsskript benötigt. `pnpm run check` prüft JavaScript-Syntax,
-Manifest, Lokalisierung und führt alle 59 Tests aus.
+`--ignore-scripts` is sufficient because the platform-specific esbuild binary
+is supplied as an optional dependency and no install script is needed.
+`pnpm run check` verifies JavaScript syntax, manifest, localization, and runs
+all 59 tests. After changes under `src/client/`, rebuild and commit
+`client.js`.
 
 ## Installation in DeepSeek Harness
 
-Voraussetzung ist [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-`^0.3.0-rc.3` (getestet mit
-`0.3.0-rc.3`) in einem Web- oder Desktop-Profil mit den Standard-UI-Paketen.
-Das Plugin wird als npm-fähiges Bundle über die normale Plugin-Verwaltung
-installiert; der vorgebaute `client.js` liegt bereits im Repository, daher ist
-auf dem Zielsystem kein Build-Schritt nötig.
+The prerequisite is [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+`^0.3.0-rc.3` (tested with `0.3.0-rc.3`) in a web or desktop profile with the
+standard UI packages. The plugin is installed as an npm-capable bundle through
+normal plugin management; the prebuilt `client.js` is already in the
+repository, so no build step is required on the target system.
 
-### Direkt von GitHub über Plugins
+### Directly from GitHub via Plugins
 
-1. In DeepSeek Harness **Plugins → Add plugin** öffnen.
-2. Die Repository-Adresse
-   `https://github.com/visiongaiatechnology/deepseek-pulse` eingeben
-   (alternativ `github:visiongaiatechnology/deepseek-pulse`).
-3. Installieren und das Bundle aktivieren. Falls der Host dennoch einen
-   Neustart verlangt, DeepSeek Harness einmal neu starten.
+1. Open **Plugins → Add plugin** in DeepSeek Harness.
+2. Enter the repository address
+   `https://github.com/visiongaiatechnology/deepseek-pulse`
+   (or `github:visiongaiatechnology/deepseek-pulse`).
+3. Install the plugin and enable the bundle. If the host requests a restart,
+   restart DeepSeek Harness once.
 
-Wichtig für die GitHub-Variante:
+Important for the GitHub variant:
 
-- Das Repository muss **öffentlich** sein, sonst kann pnpm ohne Zugangsdaten
-  nicht klonen.
-- Das Paket muss im **Repository-Stamm** liegen (`package.json`,
+- The repository must be **public**; otherwise pnpm cannot clone it without
+  credentials.
+- The package must sit at the **repository root** (`package.json`,
   `cordis.patch.yml`, `index.js`, `client.js`).
-- `client.js` muss nach jeder Quelländerung neu gebaut und mitcommittet werden.
-- Ein GitHub-Release mit dem Tarball ist für reproduzierbare Versionen
-  empfehlenswert: Der Workflow `.github/workflows/release.yml` erzeugt es bei
-  einem Tag `vX.Y.Z` und hängt Tarball sowie SHA-256-Prüfsumme an das Release.
+- `client.js` must be rebuilt and committed after every source change.
+- A GitHub Release with the tarball is recommended for reproducible versions:
+  the workflow `.github/workflows/release.yml` runs for a `vX.Y.Z` tag (or can
+  be dispatched manually for an existing tag) and attaches the tarball and its
+  SHA-256 checksum to the Release.
 
-Alternativ kann ein Tarball aus einem GitHub-Release heruntergeladen werden.
-Der Agent-/Plugin-Manager-Weg akzeptiert dafür `action: install_bundle` mit
-`target` als absolutem Tarball-Pfad oder Repository-URL. Das Dialogfeld
-**Add plugin** akzeptiert Paketname, GitHub-Repository-Adresse oder lokalen
-Verzeichnispfad.
+Alternatively, a tarball can be downloaded from a GitHub Release. The
+agent/plugin-manager route accepts `action: install_bundle` with `target` set to
+an absolute tarball path or repository URL. The **Add plugin** dialog accepts
+a package name, a GitHub repository address, or a local directory path.
 
-### Selbst bauen und Paket erstellen
+### Build and package it yourself
 
 ```powershell
 pnpm install --frozen-lockfile --ignore-scripts
@@ -312,41 +299,44 @@ pnpm run check
 pnpm pack --out dist/deepseek-pulse-0.1.0.tgz
 ```
 
-Das Tarball enthält `index.js`, den vorgebauten `client.js`, `src/`, alle acht
-Metadaten-Locales, Icon, Patch, README, Lizenz und `package.json`, aber keine Tests,
-Entwicklungsnotizen, QA-Bilder oder Entwicklungswerkzeuge. Zur Laufzeit sind
-keine npm-Abhängigkeiten nötig.
+The tarball contains `index.js`, the prebuilt `client.js`, `src/`, all eight
+metadata locales, the icon, patch, README, license, and `package.json`, but no
+tests, development notes, QA images, or development tools. No npm dependencies
+are needed at runtime.
 
-### Veröffentlichungshinweise
+### Publication notes
 
-- Das Manifest heißt derzeit `@local/deepseek-pulse` (Version 0.1.0) und ist
-  nicht für eine öffentliche npm-Veröffentlichung unter diesem Scope gedacht.
-  Für eine Registry-/Marktplatz-Veröffentlichung muss der Paketname auf einen
-  eigenen öffentlichen Scope umgestellt und `private` entfernt werden.
-- Die Lizenz ist **Apache License 2.0**; der vollständige Text liegt in
-  [`LICENSE`](LICENSE). Der Quellcode und das Icon sind eigenständige Arbeiten
-  dieses Projekts; Details zu Drittinhalten stehen in
-  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-- Dieses unabhängige Community-Plugin ist nicht mit DeepSeek verbunden und
-  wird nicht von DeepSeek unterstützt. DeepSeek-Namen werden nur zur
-  Beschreibung der unterstützten API verwendet.
+- The manifest is currently named `@local/deepseek-pulse` (version 0.1.0) and
+  is not intended for a public npm release under this scope. For a
+  registry/marketplace publication, rename the package to your own public scope
+  and remove `private`.
+- The license is **Apache License 2.0**; the full text is in
+  [`LICENSE`](LICENSE). The source code and icon are original works of this
+  project; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for details on
+  third-party content.
+- This independent community plugin is not affiliated with DeepSeek and is not
+  endorsed by DeepSeek. DeepSeek names are used only to describe the supported
+  API.
 
-## GitHub-Veröffentlichung
+## GitHub and releases
 
-Quellcode und Releases: <https://github.com/visiongaiatechnology/deepseek-pulse>.
-Die CI unter `.github/workflows/ci.yml` baut den Client und prüft Tests,
-Manifest und Lokalisierung auf Linux und Windows. Der Release-Workflow
-`.github/workflows/release.yml` wird durch einen Tag `vX.Y.Z` ausgelöst und
-veröffentlicht Tarball und SHA-256-Prüfsumme als GitHub-Release.
+Source code and releases: <https://github.com/visiongaiatechnology/deepseek-pulse>.
+The CI at `.github/workflows/ci.yml` builds the client and checks tests, manifest,
+and localization on Linux and Windows. The release workflow
+`.github/workflows/release.yml` runs for a `vX.Y.Z` tag (or a manual dispatch
+for an existing tag) and publishes the tarball and SHA-256 checksum as a GitHub
+Release.
 
-Für ein Release:
+To publish a release:
 
-1. `CHANGELOG.md`, `package.json` und Tag-Namen auf dieselbe Version prüfen.
-2. `git push origin main` und `git tag -a v0.1.0 -m "DeepSeek Pulse 0.1.0"`
-   ausführen, danach `git push origin v0.1.0`.
-3. Die CI- und Release-Läufe auf GitHub kontrollieren.
+1. Check that `CHANGELOG.md`, `package.json`, and the tag name use the same
+   version.
+2. Run `git push origin main` and
+   `git tag -a v0.1.0 -m "DeepSeek Pulse 0.1.0"`, then
+   `git push origin v0.1.0`.
+3. Check the CI and Release runs on GitHub.
 
-## Lizenz
+## License
 
-DeepSeek Pulse steht unter der **Apache License 2.0**. Siehe
-[`LICENSE`](LICENSE) für den vollständigen Lizenztext.
+DeepSeek Pulse is licensed under the **Apache License 2.0**. See
+[`LICENSE`](LICENSE) for the full license text.
