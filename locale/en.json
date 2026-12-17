@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek Pulse",
+    "description": "Shows Peak time or Off-peak, estimated session cost and (with a signed-in DeepSeek account) the remaining balance directly under the composer. The full ledger lives as a “DeepSeek Pulse” section in the Session panel: cache hits, cache savings, current USD API list prices and recharge/bonus wallets. Each call uses the tariff logged at its completion time; balance is read through the official DSH account service. The estimate is not a bill."
+  }
+}

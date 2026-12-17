@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install pnpm
+        run: npm install --global pnpm@11.28.5
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Run manifest, syntax and unit checks
+        run: pnpm run check
+      - name: Rebuild browser artifact
+        run: pnpm run build
+      - name: Verify committed client is current
+        run: git diff --exit-code -- client.js
+      - name: Verify package contents can be packed
+        run: pnpm pack --out dist/deepseek-pulse-0.1.0.tgz

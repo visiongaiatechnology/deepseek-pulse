@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek Pulse",
+    "description": "Mostra o horário de pico ou fora do pico, o custo estimado da sessão e, com uma conta DeepSeek conectada, o saldo restante diretamente abaixo do compositor. O detalhamento completo fica na seção “DeepSeek Pulse” do painel da sessão: acertos de cache, economia com cache, preços atuais da API em USD e saldos de recarga/bônus. Cada chamada usa a tarifa registrada no horário de conclusão; o saldo é lido pelo serviço oficial de contas do DSH. A estimativa não é uma fatura."
+  }
+}

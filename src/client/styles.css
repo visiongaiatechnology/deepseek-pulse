@@ -1,0 +1,267 @@
+/* DeepSeek Pulse — host-theme-only colour tokens.
+   The dock entry is a compact readout; the full ledger lives as a section in
+   the host Session panel. No CDN, font or image imports. */
+
+.dsp-anchor {
+  display: inline-flex;
+  min-width: 0;
+  font-size: calc(var(--dsh-content-font-size-secondary, 13px) - 1px);
+  line-height: calc(20px + var(--dsh-content-font-delta-secondary, 0px));
+}
+
+.dsp-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dsp-pill-icon {
+  flex: none;
+  color: currentColor;
+}
+
+.dsp-pill-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dsp-status-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-primary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.dsp-pill[data-state='peak'] .dsp-pill-icon {
+  color: var(--dsw-alias-state-warn-primary);
+}
+
+.dsp-pill[data-state='off-peak'] .dsp-pill-icon {
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.dsp-pill-sep {
+  opacity: 0.55;
+}
+
+.dsp-pill-cost {
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dsp-pill-star {
+  margin-left: 1px;
+}
+
+.dsp-pill-balance {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-left: 20px;
+  overflow: hidden;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 0.88em;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In-page Session panel section (the host draws its title and collapse/drag). */
+.dsp-inline {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 2px 6px 4px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+
+.dsp-inline-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.dsp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 999px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.dsp-badge[data-state='peak'] {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 32%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 10%, transparent);
+}
+
+.dsp-badge[data-state='off-peak'] {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 32%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 9%, transparent);
+}
+
+.dsp-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-success-primary);
+}
+
+.dsp-badge[data-state='peak'] .dsp-status-dot {
+  background: var(--dsw-alias-state-warn-primary);
+}
+
+.dsp-hero {
+  padding-bottom: 10px;
+}
+
+.dsp-section-kicker {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.dsp-next-time {
+  margin-top: 5px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.dsp-next-sub {
+  margin-top: 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dsp-dot-sep {
+  margin: 0 7px;
+  opacity: 0.55;
+}
+
+.dsp-clockline {
+  margin-top: 8px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+}
+
+.dsp-provisional {
+  margin: 7px 0 0;
+  color: var(--dsw-alias-label-primary);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.dsp-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dsp-section-meta {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+  text-align: right;
+}
+
+.dsp-legend {
+  display: flex;
+  gap: 10px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.dsp-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dsp-legend-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-success-primary);
+}
+
+.dsp-legend-dot[data-state='peak'] {
+  border-radius: 1px;
+  background: var(--dsw-alias-state-warn-primary);
+  transform: rotate(45deg);
+}
+
+.dsp-rail {
+  display: flex;
+  gap: 2px;
+  height: 9px;
+  margin-top: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);
+}
+
+.dsp-segment {
+  flex-basis: 0;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--dsw-alias-state-success-primary);
+}
+
+.dsp-segment[data-state='peak'] {
+  background-color: var(--dsw-alias-state-warn-primary);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--dsw-alias-bg-base) 46%, transparent) 3px 5px
+  );
+}
+
+.dsp-rail-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+}
+
+.dsp-rule {
+  height: 1px;
+  margin: 11px 0;
+  background: var(--dsw-alias-border-l2);
+}

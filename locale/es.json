@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek Pulse",
+    "description": "Muestra la hora punta o valle, el coste estimado de la sesión y, con una cuenta de DeepSeek iniciada, el saldo restante directamente bajo el cuadro de entrada. El detalle completo está en la sección «DeepSeek Pulse» del panel de sesión: aciertos de caché, ahorro por caché, precios actuales de la API en USD y saldos de recarga/bonificación. Cada llamada usa la tarifa registrada a su hora de finalización; el saldo se lee a través del servicio oficial de cuentas de DSH. La estimación no es una factura."
+  }
+}

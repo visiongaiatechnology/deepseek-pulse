@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek Pulse",
+    "description": "Zeigt direkt unter dem Composer Peak-Zeit oder Off-Peak, die geschätzten Sitzungskosten und – bei angemeldetem DeepSeek-Konto – das verbleibende Guthaben. Die vollständige Auswertung steht als Sektion „DeepSeek Pulse“ im Sitzungs-Panel: Cache-Hits, Cache-Ersparnis, aktuelle USD-Listenpreise sowie Auflade- und Bonusguthaben. Jeder Aufruf nutzt den Tarif zum protokollierten Abschlusszeitpunkt; das Guthaben wird über den offiziellen DSH-Kontodienst gelesen. Die Schätzung ist keine Abrechnung."
+  }
+}

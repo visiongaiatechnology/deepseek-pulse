@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install pnpm
+        run: npm install --global pnpm@11.28.5
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check release
+        run: pnpm run check
+      - name: Verify browser artifact is current
+        run: |
+          pnpm run build
+          git diff --exit-code -- client.js
+      - name: Verify tag matches package version
+        run: |
+          node -e 'const fs=require("node:fs");const v=JSON.parse(fs.readFileSync("package.json","utf8")).version;if(process.env.GITHUB_REF_NAME!=="v"+v){console.error(`Tag ${process.env.GITHUB_REF_NAME} does not match package version ${v}`);process.exit(1)}'
+      - name: Build release package
+        run: |
+          mkdir -p dist
+          pnpm pack --out "dist/deepseek-pulse-${GITHUB_REF_NAME#v}.tgz"
+          cd dist
+          sha256sum *.tgz > SHA256SUMS.txt
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tgz dist/SHA256SUMS.txt --verify-tag --title "DeepSeek Pulse $GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,178 @@
+/* Cost, savings and account-balance area of the DeepSeek Pulse dialog. */
+
+.dsp-amount {
+  margin: 7px 0 6px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.dsp-amount[data-empty='true'] {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dsp-status-hint {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dsp-metric-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.dsp-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dsp-metric span {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+}
+
+.dsp-metric strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.dsp-metric strong[data-tone='success'] {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dsp-metric strong[data-tone='success']::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-success-primary);
+  vertical-align: middle;
+}
+
+.dsp-hint {
+  margin: 4px 0 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dsp-fine {
+  margin: 8px 0 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.dsp-balance {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.dsp-balance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dsp-balance-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.dsp-refresh {
+  min-height: 24px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.dsp-refresh:hover {
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dsp-refresh:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+
+.dsp-refresh:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.dsp-balance-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.dsp-balance-main span {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dsp-balance-main strong {
+  color: var(--dsw-alias-label-primary);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.dsp-balance-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 6px 0 0;
+}
+
+.dsp-balance-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+}
+
+.dsp-balance-row dt,
+.dsp-balance-row dd {
+  margin: 0;
+}
+
+.dsp-balance-row dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

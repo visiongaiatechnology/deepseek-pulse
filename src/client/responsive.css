@@ -1,0 +1,21 @@
+/* Accessibility and narrow-screen gates for DeepSeek Pulse. */
+
+@media (max-width: 760px) {
+  .dsp-pill-sep,
+  .dsp-pill-cost {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .dsp-refresh {
+    min-height: 32px;
+    padding: 6px 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .dsp-refresh {
+    border: 1px solid ButtonText;
+  }
+}

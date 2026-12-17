@@ -1,0 +1,47 @@
+/* In-page Session panel host slot: denser than the former floating dialog. */
+
+.dsp-inline .dsp-amount {
+  margin: 5px 0;
+  font-size: 30px;
+}
+
+.dsp-inline .dsp-section {
+  margin-top: 11px;
+  padding-top: 11px;
+}
+
+.dsp-inline .dsp-footer {
+  margin-top: 11px;
+  padding-top: 10px;
+}
+
+.dsp-inline .dsp-balance-main strong {
+  font-size: 18px;
+}
+
+.dsp-inline .dsp-metric strong {
+  font-size: 14px;
+}
+
+.dsp-inline .dsp-section-head {
+  flex-wrap: wrap;
+  row-gap: 1px;
+}
+
+.dsp-inline .dsp-section-meta {
+  margin-left: auto;
+}
+
+@container (max-width: 265px) {
+  .dsp-inline .dsp-table {
+    font-size: 11px;
+  }
+
+  .dsp-inline .dsp-tariff-table {
+    font-size: 10px;
+  }
+
+  .dsp-inline .dsp-legend {
+    gap: 7px;
+  }
+}

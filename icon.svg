@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dspIcoRing" x1="8" y1="6" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4D6BFE"/>
+      <stop offset="1" stop-color="#1596B0"/>
+    </linearGradient>
+    <linearGradient id="dspIcoPulse" x1="9" y1="18" x2="27" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3557F0"/>
+      <stop offset="1" stop-color="#4D6BFE"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="11.5" stroke="url(#dspIcoRing)" stroke-width="2.4"/>
+  <path d="M7.6 12.9A11.5 11.5 0 0 1 18 6.5" stroke="#FFB454" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9 19.1h4.7l2.2-5.6 3.6 9.7 2.4-5.1h5.2" stroke="url(#dspIcoPulse)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="27" cy="18.1" r="1.35" fill="#FFB454"/>
+</svg>
