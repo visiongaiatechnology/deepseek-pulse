@@ -34,6 +34,7 @@ export default {
   'cost.note': 'Цена API, не счёт',
   'cost.noUsage': 'В этом сеансе пока не зарегистрировано оплачиваемого использования DeepSeek.',
   'cost.callMix': 'Пиковых вызовов: {peak} · вне пика: {offPeak}',
+  'cost.subagentsIncluded': 'Субагенты учтены: {calls} вызовов · {cost}',
   'cost.cacheSaved': 'Сэкономлено благодаря кэшу',
   'cost.cacheHitRate': 'Доля попаданий в кэш',
   'cost.withoutCache': 'Без попаданий в кэш: {amount}',

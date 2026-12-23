@@ -60,6 +60,28 @@ bundled, status and detail views carry a `*` and point out the provisional
 classification right where they show status and cost. Unpriced calls are
 reported both in the dock and in the section.
 
+### Subagent usage
+
+The dock and the Session panel show the combined usage of the current Session
+and every local descendant in its DSH subagent tree. The client reads the
+existing `subagentCatalog` projection, follows children recursively, and adds
+each descendant's own `deepseekPulse` summary view exactly once. When
+descendants have usage, the cost card adds a localized line such as
+“Subagents included: 3 calls · $0.0123”.
+
+If a descendant's list summary does not yet carry the `deepseekPulse` view
+(for example for a Session cached before this plugin version), the client asks
+the official DSH session controller once for that Session's full projections
+via `ctx.sessions.refreshProjections(id)`. No transcript is fetched by the
+plugin for this; the same local projection fold supplies the missing view.
+
+Subagent calls are priced with the tariff and timestamp of that child call,
+then summed into cost, buckets, cache efficiency, call counts and model split.
+Only after-cut events of fork-seeded children are counted: the inherited parent
+prefix is excluded so parent usage is not counted twice. External subagents
+without a local DSH Session and descendants whose session summary the client
+has not received cannot be included.
+
 ### Glass Pulse design
 
 The visual language is a state-tinted glass instrument. A soft ambient field
@@ -191,6 +213,10 @@ the same response feeds both surfaces.
   `src/shared/holiday-calendar.js` is updated.
 - Only usage samples already committed to the session log are counted; a
   request that is still running appears only after it completes.
+- Subagent totals require DSH session summaries for the local child Sessions.
+  External subagents (for example ACP, Codex or Claude Code children) own no
+  local DSH Session and are not included. A branch whose summary has not been
+  delivered to the client is omitted until DSH supplies it.
 - Balance is available only with a signed-in DeepSeek account. A pure API-key
   setup does not see an account balance here. During heavy use, balance
   refreshes are coalesced to an interval of 15 seconds and can therefore lag
@@ -240,13 +266,15 @@ src/host/schemas.js            parse schemas for projection and checkpoints
 src/host/projection.js         session projection `deepseekPulse`
 src/client/index.jsx           client entry, balance Remote, both slots
 src/client/dictionary.js       eight locale dictionaries, DSH namespace
-src/client/locales/*.js        75 UI texts per language (zh, en, ja, es, fr, de, ru, pt)
+src/client/locales/*.js        76 UI texts per language (zh, en, ja, es, fr, de, ru, pt)
 src/client/PulseDock.jsx       two-line dock readout
 src/client/PulseSection.jsx    session panel embedded in the page
 src/client/BalanceSection.jsx  balance block with refresh/error states
 src/client/balance.js          validation and exact balance formatting
 src/client/balanceStore.js     shared, coalesced balance store
 src/client/useDeepSeekBalance.js  React binding to the balance store
+src/client/subagentUsage.js     recursive sum of local subagent sessions
+src/client/useSessionUsage.js   shared session hook for dock and panel
 src/client/format.js           localized number, time, and currency formats
 src/client/styles*.css         modular styling (host tokens)
 scripts/build-client.mjs       esbuild bundle for the client loader
@@ -269,7 +297,7 @@ pnpm run check
 `--ignore-scripts` is sufficient because the platform-specific esbuild binary
 is supplied as an optional dependency and no install script is needed.
 `pnpm run check` verifies JavaScript syntax, manifest, localization, and runs
-all 60 tests. After changes under `src/client/`, rebuild and commit
+all 64 tests. After changes under `src/client/`, rebuild and commit
 `client.js`.
 
 ## Installation in DeepSeek Harness
@@ -312,7 +340,7 @@ a package name, a GitHub repository address, or a local directory path.
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm run check
-pnpm pack --out dist/deepseek-pulse-0.2.1.tgz
+pnpm pack --out dist/deepseek-pulse-0.3.0.tgz
 ```
 
 The tarball contains `index.js`, the prebuilt `client.js`, `src/`, all eight
@@ -322,7 +350,7 @@ are needed at runtime.
 
 ### Publication notes
 
-- The manifest is currently named `@local/deepseek-pulse` (version 0.2.1) and
+- The manifest is currently named `@local/deepseek-pulse` (version 0.3.0) and
   is not intended for a public npm release under this scope. For a
   registry/marketplace publication, rename the package to your own public scope
   and remove `private`.
@@ -348,8 +376,8 @@ To publish a release:
 1. Check that `CHANGELOG.md`, `package.json`, and the tag name use the same
    version.
 2. Run `git push origin main` and
-   `git tag -a v0.2.1 -m "DeepSeek Pulse 0.2.1"`, then
-   `git push origin v0.2.1`.
+   `git tag -a v0.3.0 -m "DeepSeek Pulse 0.3.0"`, then
+   `git push origin v0.3.0`.
 3. Check the CI and Release runs on GitHub.
 
 ## More from VisionGaiaTechnology

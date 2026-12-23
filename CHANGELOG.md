@@ -4,6 +4,26 @@ All notable changes to DeepSeek Pulse are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- Subagent-aware session totals: the dock and Session panel include every local
+  descendant in the open session's DSH subagent tree, recursively. Each child's
+  own projected usage is priced by its own call timestamps and then added to
+  the parent view.
+- A localized **“Subagents included: … calls · …”** line in the cost card when
+  descendant usage is present.
+- The `deepseekPulse` view is now exported in DSH session summaries so the
+  client can aggregate child usage without reading transcripts or making
+  requests.
+
+### Fixed
+
+- Fork-seeded subagents exclude the parent's inherited log prefix
+  (`inheritedEventCount`), preventing parent usage from being counted again in
+  the child and in the combined tree total. Projection `stateVersion` is 2.
+
 ## [0.2.1] - 2026-12-17
 
 ### Changed

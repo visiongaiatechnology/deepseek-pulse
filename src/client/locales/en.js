@@ -34,6 +34,7 @@ export default {
   'cost.note': 'API list price, not a bill',
   'cost.noUsage': 'No priced DeepSeek usage has been recorded in this session yet.',
   'cost.callMix': '{peak} peak calls · {offPeak} off-peak calls',
+  'cost.subagentsIncluded': 'Subagents included: {calls} calls · {cost}',
   'cost.cacheSaved': 'Saved by cache hits',
   'cost.cacheHitRate': 'Cache-hit rate',
   'cost.withoutCache': 'Without cache hits: {amount}',

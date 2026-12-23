@@ -34,6 +34,7 @@ export default {
   'cost.note': 'Precio de API, no es factura',
   'cost.noUsage': 'Aún no se ha registrado consumo facturable de DeepSeek en esta sesión.',
   'cost.callMix': '{peak} llamadas en punta · {offPeak} llamadas valle',
+  'cost.subagentsIncluded': 'Subagentes incluidos: {calls} llamadas · {cost}',
   'cost.cacheSaved': 'Ahorrado por aciertos de caché',
   'cost.cacheHitRate': 'Tasa de acierto de caché',
   'cost.withoutCache': 'Sin aciertos de caché: {amount}',

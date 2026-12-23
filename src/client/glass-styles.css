@@ -583,6 +583,11 @@
   }
 }
 
+.dsp-inline .dsp-cost .dsp-subagent-line {
+  color: color-mix(in srgb, var(--dsw-alias-label-primary) 82%, var(--dsp-accent));
+  font-weight: 500;
+}
+
 /* Brand signature at the very top, separated from the instrument surfaces. */
 .dsp-credit-row {
   display: flex;

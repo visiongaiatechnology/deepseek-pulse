@@ -5,7 +5,7 @@ import { dictionaries, NS } from './dictionary.js';
 import { PulseDock } from './PulseDock.jsx';
 import { PulseSection } from './PulseSection.jsx';
 
-export const inject = ['slots', 'locale', 'remote', 'remote.account'];
+export const inject = ['slots', 'locale', 'sessions', 'remote', 'remote.account'];
 export { NS };
 
 /** Balance is account data, read only through the official DSH Remote. */
@@ -29,9 +29,10 @@ export function apply(ctx) {
   const t = ctx.locale.bind(NS);
   const balanceStore = createBalanceStore(createBalanceLoader(ctx));
   ctx.effect(() => () => { balanceStore.dispose() }, 'deepseek-pulse: balance store');
+  const refreshProjections = (sessionId) => ctx.sessions.refreshProjections(sessionId);
 
-  const DockWithStore = (props) => <PulseDock {...props} balanceStore={balanceStore} />;
-  const SectionWithStore = (props) => <PulseSection {...props} balanceStore={balanceStore} />;
+  const DockWithStore = (props) => <PulseDock {...props} balanceStore={balanceStore} refreshProjections={refreshProjections} />;
+  const SectionWithStore = (props) => <PulseSection {...props} balanceStore={balanceStore} refreshProjections={refreshProjections} />;
 
   ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
     name: 'conversation.composer.dock',

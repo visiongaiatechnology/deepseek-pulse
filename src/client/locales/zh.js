@@ -34,6 +34,7 @@ export default {
   'cost.note': 'API 标价，非账单',
   'cost.noUsage': '此会话尚未记录可计价的 DeepSeek 用量。',
   'cost.callMix': '高峰调用 {peak} 次 · 空闲调用 {offPeak} 次',
+  'cost.subagentsIncluded': '已包含子代理：{calls} 次调用 · {cost}',
   'cost.cacheSaved': '缓存命中节省',
   'cost.cacheHitRate': '缓存命中率',
   'cost.withoutCache': '无缓存命中时：{amount}',

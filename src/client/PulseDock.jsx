@@ -12,12 +12,13 @@ import {
 } from './format.js';
 import styles from './styles.js';
 import { useDeepSeekBalance } from './useDeepSeekBalance.js';
+import { useSessionUsage } from './useSessionUsage.js';
 
 const TICK_MS = 1000;
 
-export function PulseDock({ useProjection, t, balanceStore }) {
+export function PulseDock({ useProjection, useSessions, sessionId, refreshProjections, t, balanceStore }) {
   const [now, setNow] = useState(() => Date.now());
-  const totals = useProjection('deepseekPulse');
+  const { totals } = useSessionUsage({ useProjection, useSessions, sessionId, refreshProjections });
   const balance = useDeepSeekBalance(balanceStore, totals?.calls ?? 0);
   const schedule = useMemo(() => getPeakSchedule(now), [now]);
   const lang = resolveClientLanguage();

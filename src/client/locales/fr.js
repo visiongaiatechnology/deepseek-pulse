@@ -34,6 +34,7 @@ export default {
   'cost.note': 'Tarif API, pas une facture',
   'cost.noUsage': 'Aucune consommation DeepSeek tarifable n’a encore été enregistrée dans cette session.',
   'cost.callMix': '{peak} appels en pointe · {offPeak} appels en heures creuses',
+  'cost.subagentsIncluded': 'Sous-agents inclus : {calls} appels · {cost}',
   'cost.cacheSaved': 'Économisé grâce aux lectures de cache',
   'cost.cacheHitRate': 'Taux de lecture du cache',
   'cost.withoutCache': 'Sans lectures de cache : {amount}',

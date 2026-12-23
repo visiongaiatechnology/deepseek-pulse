@@ -34,6 +34,7 @@ export default {
   'cost.note': 'API 定価・請求書ではありません',
   'cost.noUsage': 'このセッションにはまだ算出可能な DeepSeek 利用量がありません。',
   'cost.callMix': 'ピーク {peak} 回 · オフピーク {offPeak} 回',
+  'cost.subagentsIncluded': 'サブエージェントを含む：{calls} 回 · {cost}',
   'cost.cacheSaved': 'キャッシュヒットで節約',
   'cost.cacheHitRate': 'キャッシュヒット率',
   'cost.withoutCache': 'キャッシュヒットなしの場合：{amount}',

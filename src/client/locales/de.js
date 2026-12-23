@@ -34,6 +34,7 @@ export default {
   'cost.note': 'API-Listenpreis, keine Abrechnung',
   'cost.noUsage': 'In dieser Sitzung wurden noch keine bepreisten DeepSeek-Tokens protokolliert.',
   'cost.callMix': '{peak} Peak-Aufrufe · {offPeak} Off-Peak-Aufrufe',
+  'cost.subagentsIncluded': 'Subagenten einbezogen: {calls} Aufrufe · {cost}',
   'cost.cacheSaved': 'Durch Cache-Hits gespart',
   'cost.cacheHitRate': 'Cache-Hit-Rate',
   'cost.withoutCache': 'Ohne Cache-Hits: {amount}',

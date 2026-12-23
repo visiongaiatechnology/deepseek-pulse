@@ -22,6 +22,7 @@ import {
 import { PulseMark } from './PulseMark.jsx';
 import styles from './styles.js';
 import { useDeepSeekBalance } from './useDeepSeekBalance.js';
+import { useSessionUsage } from './useSessionUsage.js';
 
 function PricedUsage({ totals, lang, t }) {
   const priced = totals.priced;
@@ -163,9 +164,9 @@ function TariffTable({ peak, lang, t }) {
   );
 }
 
-export function PulseSection({ useProjection, balanceStore, t }) {
+export function PulseSection({ useProjection, useSessions, sessionId, refreshProjections, balanceStore, t }) {
   const [now, setNow] = useState(() => Date.now());
-  const totals = useProjection('deepseekPulse');
+  const { totals, subagents } = useSessionUsage({ useProjection, useSessions, sessionId, refreshProjections });
   const balance = useDeepSeekBalance(balanceStore, totals?.calls ?? 0);
   const schedule = useMemo(() => getPeakSchedule(now), [now]);
   const lang = resolveClientLanguage();
@@ -292,6 +293,14 @@ export function PulseSection({ useProjection, balanceStore, t }) {
                   offPeak: formatInteger(totals.offPeakCalls, lang),
                 })}
               </p>
+              {subagents !== null && subagents.totals.calls > 0 && (
+                <p className="dsp-fine dsp-subagent-line">
+                  {t('cost.subagentsIncluded', {
+                    calls: formatInteger(subagents.totals.calls, lang),
+                    cost: formatUsd(subagents.totals.priced.costNanoUsd, lang),
+                  })}
+                </p>
+              )}
             </>
           ) : (
             <p className="dsp-hint">{t('cost.noUsage')}</p>

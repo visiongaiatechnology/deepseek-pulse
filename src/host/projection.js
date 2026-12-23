@@ -13,8 +13,8 @@ import { deepSeekPulseStateSchema, deepSeekPulseViewSchema } from './schemas.js'
 
 export const DEEPSEEK_PULSE_KEY = 'deepseekPulse';
 
-export function initialDeepSeekPulseState() {
-  return { totals: emptyTotals(), last: null, route: null };
+export function initialDeepSeekPulseState(inheritedEventCount = 0) {
+  return { totals: emptyTotals(), last: null, route: null, inheritedEventCount };
 }
 
 function sameRoute(left, right) {
@@ -24,6 +24,11 @@ function sameRoute(left, right) {
 
 export function applyDeepSeekPulseEvent(state, event) {
   if (state === null || typeof state !== 'object' || event === null || typeof event !== 'object') {
+    return state;
+  }
+  // A fork-seeded subagent inherits the parent's durable log. Those events
+  // belong to the parent and must not be counted again as child usage.
+  if (event.seq < state.inheritedEventCount) {
     return state;
   }
 
@@ -81,14 +86,16 @@ export function applyDeepSeekPulseEvent(state, event) {
 
 export const deepseekPulseProjection = Object.freeze({
   key: DEEPSEEK_PULSE_KEY,
-  stateVersion: 1,
+  stateVersion: 2,
   stateSchema: deepSeekPulseStateSchema,
-  init: () => initialDeepSeekPulseState(),
+  init: (_header, inheritedEventCount = 0) => initialDeepSeekPulseState(inheritedEventCount),
   apply: applyDeepSeekPulseEvent,
   wire: Object.freeze({
     viewSchema: deepSeekPulseViewSchema,
     view: (state) => state.totals,
-    summary: false,
+    // Session summaries carry per-session totals so the client can add the
+    // local subagent tree to the cost of the session being viewed.
+    summary: true,
   }),
 });
 

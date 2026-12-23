@@ -68,6 +68,31 @@ test('init is empty, serializable and passes both projection schemas', () => {
   assert.doesNotThrow(() => deepseekPulseProjection.stateSchema.parse(roundTripped));
 });
 
+test('fork-inherited events are excluded from the child own totals', () => {
+  const state = initialDeepSeekPulseState(2);
+  const inherited = applyDeepSeekPulseEvent(
+    applyDeepSeekPulseEvent(state, { ...header(OFFPEAK), seq: 0 }),
+    { ...message(OFFPEAK), seq: 1 },
+  );
+  assert.equal(inherited.totals.calls, 0);
+  assert.equal(inherited.route, null);
+
+  const live = applyDeepSeekPulseEvent(
+    applyDeepSeekPulseEvent(inherited, { ...header(PEAK), seq: 2 }),
+    { ...message(PEAK, { turn: 2 }), seq: 3 },
+  );
+  assert.equal(live.totals.calls, 1);
+  assert.equal(live.totals.pricedCalls, 1);
+});
+
+test('projection summaries expose totals for client-side subagent aggregation', () => {
+  assert.equal(deepseekPulseProjection.wire.summary, true);
+  assert.equal(deepseekPulseProjection.stateVersion, 2);
+  const initialized = deepseekPulseProjection.init({}, 4);
+  assert.equal(initialized.inheritedEventCount, 4);
+  assert.doesNotThrow(() => deepseekPulseProjection.stateSchema.parse(initialized));
+});
+
 test('unrelated events keep the exact state reference', () => {
   const state = initialDeepSeekPulseState();
   assert.equal(applyDeepSeekPulseEvent(state, { type: 'tool/result', time: OFFPEAK, data: {} }), state);

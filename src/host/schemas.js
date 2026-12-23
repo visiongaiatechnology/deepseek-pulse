@@ -137,10 +137,11 @@ function assertTotals(value, path) {
 
 function assertState(value, path) {
   isRecord(value, path);
-  exactKeys(value, ['totals', 'last', 'route'], path);
+  exactKeys(value, ['totals', 'last', 'route', 'inheritedEventCount'], path);
   assertTotals(value.totals, `${path}.totals`);
   assertLast(value.last, `${path}.last`);
   assertRoute(value.route, `${path}.route`);
+  count(value.inheritedEventCount, `${path}.inheritedEventCount`);
 }
 
 function createSchema(assert) {
