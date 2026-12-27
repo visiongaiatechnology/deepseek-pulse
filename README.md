@@ -303,7 +303,7 @@ all 64 tests. After changes under `src/client/`, rebuild and commit
 ## Installation in DeepSeek Harness
 
 The prerequisite is [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-`^0.3.0-rc.3` (tested with `0.3.0-rc.3`) in a web or desktop profile with the
+`^0.4.0-rc.1` (tested with `0.4.0-rc.1`) in a web or desktop profile with the
 standard UI packages. The plugin is installed as an npm-capable bundle through
 normal plugin management; the prebuilt `client.js` is already in the
 repository, so no build step is required on the target system.
@@ -340,7 +340,7 @@ a package name, a GitHub repository address, or a local directory path.
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm run check
-pnpm pack --out dist/deepseek-pulse-0.3.0.tgz
+pnpm pack --out dist/deepseek-pulse-0.3.1.tgz
 ```
 
 The tarball contains `index.js`, the prebuilt `client.js`, `src/`, all eight
@@ -350,7 +350,7 @@ are needed at runtime.
 
 ### Publication notes
 
-- The manifest is currently named `@local/deepseek-pulse` (version 0.3.0) and
+- The manifest is currently named `@local/deepseek-pulse` (version 0.3.1) and
   is not intended for a public npm release under this scope. For a
   registry/marketplace publication, rename the package to your own public scope
   and remove `private`.
@@ -376,8 +376,8 @@ To publish a release:
 1. Check that `CHANGELOG.md`, `package.json`, and the tag name use the same
    version.
 2. Run `git push origin main` and
-   `git tag -a v0.3.0 -m "DeepSeek Pulse 0.3.0"`, then
-   `git push origin v0.3.0`.
+   `git tag -a v0.3.1 -m "DeepSeek Pulse 0.3.1"`, then
+   `git push origin v0.3.1`.
 3. Check the CI and Release runs on GitHub.
 
 ## More from VisionGaiaTechnology

@@ -5,7 +5,7 @@ import { dictionaries, NS } from './dictionary.js';
 import { PulseDock } from './PulseDock.jsx';
 import { PulseSection } from './PulseSection.jsx';
 
-export const inject = ['slots', 'locale', 'sessions', 'remote', 'remote.account'];
+export const inject = ['slots', 'locale', 'sessions', 'remote', 'remote:account'];
 export { NS };
 
 /** Balance is account data, read only through the official DSH Remote. */

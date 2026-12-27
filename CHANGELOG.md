@@ -4,6 +4,14 @@ All notable changes to DeepSeek Pulse are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-27
+
+### Changed
+
+- Compatibility with DeepSeek Harness `0.4.0-rc.1`: the manifest now requires
+  `^0.4.0-rc.1`, and the client injects the renamed associated service key
+  `remote:account` (property access remains `ctx.remote.account`).
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

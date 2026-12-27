@@ -14,7 +14,7 @@ const DSH_LOCALES = ['zh', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'];
 
 assert.equal(manifest.name, '@local/deepseek-pulse');
 assert.equal(manifest.type, 'module');
-assert.equal(manifest.engines.dsh, '^0.3.0-rc.3');
+assert.equal(manifest.engines.dsh, '^0.4.0-rc.1');
 assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
 assert.equal(manifest.dsh.client.platform, 'web');
 assert.equal(manifest.exports['.'], './index.js');

@@ -1,6 +1,6 @@
 # Contributing
 
-DeepSeek Pulse targets DeepSeek Harness `^0.3.0-rc.3`. Node.js 24 and
+DeepSeek Pulse targets DeepSeek Harness `^0.4.0-rc.1`. Node.js 24 and
 pnpm 11 are recommended for development.
 
 ## Local checks
