@@ -1,7 +1,7 @@
 /**
  * DeepSeek peak windows, evaluated in Beijing time (UTC+8, no DST).
  *
- * Official rule (checked 2026-12-17):
+ * Official rule (checked 2026-12-31):
  * https://api-docs.deepseek.com/quick_start/pricing/
  * Peak: Monday-Friday 09:00-12:00 and 14:00-18:00 Beijing time, excluding
  * Chinese public holidays. Every other moment is off-peak.

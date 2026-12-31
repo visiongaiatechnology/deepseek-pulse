@@ -150,7 +150,7 @@ sum with an invented price.
 
 ### Price snapshot and history (USD per 1 million tokens)
 
-Verified on **2026-12-17**. The following rates apply since
+Verified on **2026-12-31**. The following rates apply since
 **2026-09-10 04:00 UTC**:
 
 | Model | Period | Cache hit | Cache miss | Output |
@@ -176,10 +176,17 @@ Sources:
 
 Peak time applies Monday through Friday, **09:00–12:00 and 14:00–18:00 Beijing
 time** (UTC+8), excluding Chinese statutory public holidays. All other times
-are off-peak; off-peak costs half the peak price. The official 2026 holiday
-ranges are compiled in: January 1–3, February 15–23, April 4–6, May 1–5,
-June 19–21, September 25–27, and October 1–7. Source:
-[State Council of the PRC – notice on 2026 public holidays](https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm).
+are off-peak; off-peak costs half the peak price. The official 2026 and 2027
+holiday ranges are compiled in:
+
+- **2026:** January 1–3, February 15–23, April 4–6, May 1–5, June 19–21,
+  September 25–27, and October 1–7.
+- **2027:** January 1–3, February 5–13, April 3–5, May 1–5, June 9,
+  September 15, and October 1–7.
+
+Sources:
+[State Council of the PRC – notice on 2026 public holidays](https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm)
+and [notice on 2027 public holidays](https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm).
 Weekend days designated as working days do not become peak days because the
 DeepSeek rule explicitly refers to Monday–Friday, not statutory working days.
 
@@ -208,7 +215,7 @@ the same response feeds both surfaces.
   time. A call that crosses a tariff boundary is therefore an estimate.
 - The price list is deliberately static and is not downloaded from the
   network. When prices change, `src/shared/tariff.js` must be updated.
-- The holiday calendar is verified for 2026. For later years the weekday rule
+- The holiday calendar is verified for 2026 and 2027. For later years the weekday rule
   remains active, but is marked provisional until
   `src/shared/holiday-calendar.js` is updated.
 - Only usage samples already committed to the session log are counted; a
@@ -258,7 +265,7 @@ client.js                      built browser module (do not edit by hand)
 locale/                        plugin-manager metadata (8 languages)
 icon.svg                       original Pulse mark
 src/shared/tariff.js           time-indexed USD prices, model/provider allowlist
-src/shared/holiday-calendar.js 2026 PRC public holidays
+src/shared/holiday-calendar.js 2026–2027 PRC public holidays
 src/shared/peak-time.js        peak detection, next transition, 24h rail
 src/host/usage.js              event extraction and price calculation
 src/host/totals.js             immutable aggregation and overflow check
@@ -297,7 +304,7 @@ pnpm run check
 `--ignore-scripts` is sufficient because the platform-specific esbuild binary
 is supplied as an optional dependency and no install script is needed.
 `pnpm run check` verifies JavaScript syntax, manifest, localization, and runs
-all 64 tests. After changes under `src/client/`, rebuild and commit
+all 66 tests. After changes under `src/client/`, rebuild and commit
 `client.js`.
 
 ## Installation in DeepSeek Harness
@@ -340,7 +347,7 @@ a package name, a GitHub repository address, or a local directory path.
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm run check
-pnpm pack --out dist/deepseek-pulse-0.3.1.tgz
+pnpm pack --out dist/deepseek-pulse-0.4.0.tgz
 ```
 
 The tarball contains `index.js`, the prebuilt `client.js`, `src/`, all eight
@@ -350,7 +357,7 @@ are needed at runtime.
 
 ### Publication notes
 
-- The manifest is currently named `@local/deepseek-pulse` (version 0.3.1) and
+- The manifest is currently named `@local/deepseek-pulse` (version 0.4.0) and
   is not intended for a public npm release under this scope. For a
   registry/marketplace publication, rename the package to your own public scope
   and remove `private`.
@@ -376,8 +383,8 @@ To publish a release:
 1. Check that `CHANGELOG.md`, `package.json`, and the tag name use the same
    version.
 2. Run `git push origin main` and
-   `git tag -a v0.3.1 -m "DeepSeek Pulse 0.3.1"`, then
-   `git push origin v0.3.1`.
+   `git tag -a v0.4.0 -m "DeepSeek Pulse 0.4.0"`, then
+   `git push origin v0.4.0`.
 3. Check the CI and Release runs on GitHub.
 
 ## More from VisionGaiaTechnology

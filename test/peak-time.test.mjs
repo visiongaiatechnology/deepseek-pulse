@@ -35,10 +35,36 @@ test('2026 Chinese public holidays are off-peak, including weekdays', () => {
   assert.equal(isPeakAt(utc('2026-09-25T02:00:00Z')), false); // Friday, Mid-Autumn
 });
 
+test('2027 Chinese public holidays are off-peak, including weekdays', () => {
+  assert.equal([...CHINESE_PUBLIC_HOLIDAYS].filter((day) => day.startsWith('2027-')).length, 29);
+  for (const day of [
+    '2027-01-01', // New Year's Day, Friday
+    '2027-02-05', // Spring Festival, Friday
+    '2027-02-12', // Spring Festival, Friday
+    '2027-04-05', // Qingming Festival, Monday
+    '2027-05-05', // Labour Day, Wednesday
+    '2027-06-09', // Dragon Boat Festival, Wednesday
+    '2027-09-15', // Mid-Autumn Festival, Wednesday
+    '2027-10-01', // National Day, Friday
+    '2027-10-07', // National Day, Thursday
+  ]) {
+    assert.equal(CHINESE_PUBLIC_HOLIDAYS.has(day), true, day);
+    assert.equal(isPeakAt(utc(`${day}T02:00:00Z`)), false, day);
+  }
+  assert.equal(isPeakAt(utc('2027-02-04T02:00:00Z')), true); // day before Spring Festival
+  assert.equal(isPeakAt(utc('2027-02-15T02:00:00Z')), true); // Monday after Spring Festival break
+  assert.equal(isPeakAt(utc('2027-10-08T02:00:00Z')), true); // Friday after National Day
+});
+
 test('adjusted working weekends do not become peak days', () => {
   assert.equal(isPeakAt(utc('2026-01-04T02:00:00Z')), false); // Sunday, adjusted workday
   assert.equal(isPeakAt(utc('2026-02-28T02:00:00Z')), false); // Saturday, adjusted workday
   assert.equal(isPeakAt(utc('2026-10-10T02:00:00Z')), false); // Saturday, adjusted workday
+  assert.equal(isPeakAt(utc('2027-01-31T02:00:00Z')), false); // Sunday, adjusted workday
+  assert.equal(isPeakAt(utc('2027-02-14T02:00:00Z')), false); // Sunday, adjusted workday
+  assert.equal(isPeakAt(utc('2027-05-08T02:00:00Z')), false); // Saturday, adjusted workday
+  assert.equal(isPeakAt(utc('2027-09-26T02:00:00Z')), false); // Sunday, adjusted workday
+  assert.equal(isPeakAt(utc('2027-10-09T02:00:00Z')), false); // Saturday, adjusted workday
 });
 
 test('current session time is off-peak and next transition is Friday 01:00 UTC', () => {
@@ -65,15 +91,22 @@ test('a holiday skips the next morning peak', () => {
 
 test('years without a bundled holiday calendar are flagged provisional', () => {
   assert.equal(hasVerifiedCalendarAt(utc('2026-12-17T02:00:00Z')), true);
-  assert.equal(hasVerifiedCalendarAt(utc('2027-01-05T02:00:00Z')), false);
-  const schedule = getPeakSchedule(utc('2027-01-05T02:00:00Z'));
+  assert.equal(hasVerifiedCalendarAt(utc('2027-01-05T02:00:00Z')), true);
+  assert.equal(hasVerifiedCalendarAt(utc('2028-01-05T02:00:00Z')), false);
+  const schedule = getPeakSchedule(utc('2028-01-05T02:00:00Z'));
   assert.equal(schedule.peak, true);
   assert.equal(schedule.verified, false);
 });
 
-test('a transition crossing into an unverified year is provisional', () => {
+test('a transition crossing into verified 2027 uses its holiday calendar', () => {
   const schedule = getPeakSchedule(utc('2026-12-31T11:00:00Z'));
-  assert.equal(schedule.nextTransitionAt, utc('2027-01-01T01:00:00Z'));
+  assert.equal(schedule.nextTransitionAt, utc('2027-01-04T01:00:00Z'));
+  assert.equal(schedule.verified, true);
+});
+
+test('a transition crossing into unverified 2028 is provisional', () => {
+  const schedule = getPeakSchedule(utc('2027-12-31T11:00:00Z'));
+  assert.equal(schedule.nextTransitionAt, utc('2028-01-03T01:00:00Z'));
   assert.equal(schedule.verified, false);
 });
 

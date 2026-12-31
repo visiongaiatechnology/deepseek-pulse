@@ -23,9 +23,9 @@ const MIXED_USAGE = {
   outputTokens: 1_000_000,
 };
 
-test('tariff is the official 2026-12-17 USD table', () => {
+test('tariff is the official 2026-12-31 USD table', () => {
   assert.equal(DEEPSEEK_TARIFF.currency, 'USD');
-  assert.equal(DEEPSEEK_TARIFF.verifiedOn, '2026-12-17');
+  assert.equal(DEEPSEEK_TARIFF.verifiedOn, '2026-12-31');
   assert.equal(DEEPSEEK_TARIFF.effectiveAt, utc('2026-08-16T16:00:00Z'));
   assert.equal(ratePerMillionUsd(getDeepSeekRates('flash', false).cacheHit), 0.003);
   assert.equal(ratePerMillionUsd(getDeepSeekRates('flash', false).cacheMiss), 0.15);
@@ -228,7 +228,7 @@ test('an unverified holiday year is marked provisional, not silently final', () 
   const result = contributionFrom({
     provider: 'deepseek-account',
     model: 'deepseek-flash',
-    atMs: utc('2027-01-05T02:00:00Z'),
+    atMs: utc('2028-01-05T02:00:00Z'),
     usage: MIXED_USAGE,
   });
   assert.equal(result.priced, true);

@@ -4,6 +4,19 @@ All notable changes to DeepSeek Pulse are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-31
+
+### Added
+
+- Chinese public holiday calendar for 2027, based on the State Council notice
+  `国办发明电〔2026〕10号` from 2026-11-05. All 29 listed days off are treated
+  as off-peak; adjusted working weekends remain off-peak by weekday rule.
+
+### Changed
+
+- Rechecked the DeepSeek Models & Pricing page on 2026-12-31. Prices are
+  unchanged; the tariff snapshot date shown in the UI and tests is updated.
+
 ## [0.3.1] - 2026-12-27
 
 ### Changed

@@ -1,7 +1,7 @@
 /**
  * DeepSeek API list prices in USD per one million tokens.
  *
- * Sources (checked 2026-12-17):
+ * Sources (checked 2026-12-31):
  * - https://api-docs.deepseek.com/quick_start/pricing/
  * - https://api-docs.deepseek.com/news/news260813/
  * - https://api-docs.deepseek.com/news/news260910/
@@ -60,7 +60,7 @@ export const DEEPSEEK_TARIFF_PERIODS = Object.freeze([
 ]);
 
 export const DEEPSEEK_TARIFF = Object.freeze({
-  verifiedOn: '2026-12-17',
+  verifiedOn: '2026-12-31',
   effectiveAt: DEEPSEEK_TARIFF_PERIODS[0].effectiveAt,
   currency: 'USD',
   modelIds: MODEL_IDS,
