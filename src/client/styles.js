@@ -6,5 +6,6 @@ import detail from './detail-styles.css';
 import inline from './inline-styles.css';
 import glass from './glass-styles.css';
 import responsive from './responsive.css';
+import dashboard from './dashboard.css';
 
-export default [base, cost, detail, inline, glass, responsive].join('\n');
+export default [base, cost, detail, inline, glass, responsive, dashboard].join('\n');

@@ -18,13 +18,17 @@ optional dependency; no install script is needed. The built browser artifact
 
 ## What a pull request should cover
 
-- Keep source files focused and modular; each authored source file stays below
-  500 lines.
-- Add or update tests for pricing, calendar, projection, balance or locale
-  changes.
+- Keep source files focused and modular; split a module when it takes on several
+  distinct responsibilities. There is no hard line-count target; the ledger,
+  report renderer and dashboard stylesheet are deliberately cohesive files.
+- Add or update tests for pricing, calendar, projection, ledger/backfill,
+  budgets, analytics, CSV/report, balance or locale changes.
 - Keep every UI key in all eight dictionaries: `zh`, `en`, `ja`, `es`, `fr`,
   `de`, `ru`, `pt`. `scripts/check-manifest.mjs` verifies key and placeholder
   parity.
+- Keep the README languages in sync: update `README.md`, `README.de.md`,
+  `README.ru.md` and `README.zh.md` together, including the language switcher at
+  the top.
 - Keep host-facing text local. Do not add CDN imports, direct browser network
   calls, HTML sinks, or credential handling to the plugin.
 - Do not include account balances, conversation content, local machine paths or

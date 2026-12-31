@@ -41,14 +41,17 @@ function message(time, {
   };
 }
 
-function attempt(time, { turn = 1, step = 1, usage = USAGE } = {}) {
+function attempt(time, { turn = 1, step = 1, usage = USAGE, finish = false } = {}) {
   return {
     type: 'assistant/attempt',
     time,
     data: {
       turn,
       step,
-      stream: [{ type: 'chunk', chunk: { type: 'usage', usage } }],
+      stream: [
+        { type: 'chunk', chunk: { type: 'usage', usage } },
+        ...(finish ? [{ type: 'chunk', chunk: { type: 'finish', reason: 'stop' } }] : []),
+      ],
     },
   };
 }
@@ -178,6 +181,35 @@ test('llm/retry-started closes the slot, so retry attempts add usage', () => {
   assert.equal(state.totals.calls, 2);
   assert.equal(state.totals.priced.uncachedInputTokens, 210);
   assert.equal(state.totals.priced.outputTokens, 21);
+});
+
+test('a finished assistant/attempt closes the slot without a retry record', () => {
+  const state = fold([
+    header(OFFPEAK),
+    attempt(OFFPEAK, { usage: { inputTokens: 100, outputTokens: 10 }, finish: true }),
+    attempt(OFFPEAK + 1000, { usage: { inputTokens: 200, outputTokens: 20 } }),
+  ]);
+  assert.equal(state.totals.calls, 2);
+  assert.equal(state.totals.priced.uncachedInputTokens, 300);
+  assert.equal(state.totals.priced.outputTokens, 30);
+
+  // A finished attempt still closes the slot when it repeats the open sample.
+  const repeated = fold([
+    header(OFFPEAK),
+    attempt(OFFPEAK, { usage: { inputTokens: 100, outputTokens: 10 }, finish: true }),
+    attempt(OFFPEAK + 1000, { usage: { inputTokens: 100, outputTokens: 10 }, finish: true }),
+  ]);
+  assert.equal(repeated.totals.calls, 2);
+  assert.equal(repeated.last, null);
+});
+
+test('usage events with timestamps outside the Date range are ignored', () => {
+  const state = fold([
+    header(OFFPEAK),
+    { ...attempt(Number.MAX_SAFE_INTEGER), time: Number.MAX_SAFE_INTEGER },
+  ]);
+  assert.equal(state.totals.calls, 0);
+  assert.equal(state.last, null);
 });
 
 test('a message without a prior route prices itself; an unattributed attempt is unpriced', () => {

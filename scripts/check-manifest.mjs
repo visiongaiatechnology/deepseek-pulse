@@ -19,11 +19,12 @@ assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
 assert.equal(manifest.dsh.client.platform, 'web');
 assert.equal(manifest.exports['.'], './index.js');
 assert.equal(manifest.exports['./client'], './client.js');
-assert.equal(manifest.exports['./icon'], './icon.svg');
+assert.equal(manifest.exports['./icon'], './assets/deepseek-pulse-mark.png');
 assert.equal(manifest.exports['./locale/*.json'], './locale/*.json');
 
 for (const file of [
-  'index.js', 'client.js', 'cordis.patch.yml', 'icon.svg',
+  'index.js', 'client.js', 'cordis.patch.yml',
+  'assets/deepseek-pulse-mark.png', 'assets/deepseek-pulse-logo.png',
   ...DSH_LOCALES.map((lang) => `locale/${lang}.json`),
   'src/client/index.jsx',
 ]) {
@@ -61,10 +62,17 @@ for (const [lang, dictionary] of Object.entries(dictionaries)) {
   }
 }
 
-const icon = await readFile(path.join(root, 'icon.svg'), 'utf8');
-assert.match(icon, /<svg[^>]+viewBox="0 0 36 36"/);
-assert.match(icon, /width="36"[^>]+height="36"|height="36"[^>]+width="36"/);
-assert.doesNotMatch(icon, /<script|<style|<foreignObject|<image\b/i);
-assert.ok((await stat(path.join(root, 'icon.svg'))).size <= 256 * 1024);
+const iconPath = path.join(root, 'assets', 'deepseek-pulse-mark.png');
+const icon = await readFile(iconPath);
+assert.deepEqual(
+  [...icon.subarray(0, 8)],
+  [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+  'plugin icon must be a PNG',
+);
+const iconWidth = icon.readUInt32BE(16);
+const iconHeight = icon.readUInt32BE(20);
+assert.equal(iconWidth, iconHeight, 'plugin icon must be square');
+assert.ok(iconWidth >= 128, 'plugin icon must be at least 128 px wide');
+assert.ok((await stat(iconPath)).size <= 256 * 1024, 'plugin icon must not exceed 256 KiB');
 
-console.log(`Manifest, ${DSH_LOCALES.length} locales, dictionary placeholders and icon contract: OK`);
+console.log(`Manifest, ${DSH_LOCALES.length} locales, dictionary placeholders and PNG icon contract: OK`);

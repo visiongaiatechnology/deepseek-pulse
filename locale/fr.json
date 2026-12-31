@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepSeek Pulse",
-    "description": "Affiche les heures de pointe ou creuses, le coût estimé de la session et, avec un compte DeepSeek connecté, le solde restant directement sous le compositeur. Le détail complet se trouve dans la section « DeepSeek Pulse » du panneau de session : lectures de cache, économies de cache, tarifs API actuels en USD et soldes de recharge/bonus. Chaque appel utilise le tarif enregistré à son heure d’achèvement ; le solde est lu via le service de compte officiel de DSH. L’estimation n’est pas une facture."
+    "description": "Affiche les heures de pointe ou creuses, le coût estimé de la session et, avec un compte DeepSeek connecté, le solde restant dans le dock du compositeur et le panneau de session. Un registre d’utilisation local alimente le tableau de bord Pulse de la barre latérale droite : historique des dépenses, répartitions par modèle/route/session/espace de travail, budgets, export CSV et outil de rapport rendu possible. Chaque appel utilise le tarif enregistré à son heure d’achèvement ; l’estimation n’est pas une facture."
   }
 }

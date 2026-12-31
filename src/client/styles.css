@@ -29,8 +29,9 @@
 }
 
 .dsp-pill-icon {
+  display: block;
   flex: none;
-  color: currentColor;
+  object-fit: contain;
 }
 
 .dsp-pill-row {
@@ -48,14 +49,6 @@
   color: var(--dsw-alias-label-primary);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-
-.dsp-pill[data-state='peak'] .dsp-pill-icon {
-  color: var(--dsw-alias-state-warn-primary);
-}
-
-.dsp-pill[data-state='off-peak'] .dsp-pill-icon {
-  color: var(--dsw-alias-state-success-primary);
 }
 
 .dsp-pill-sep {

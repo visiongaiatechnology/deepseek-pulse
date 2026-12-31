@@ -543,10 +543,6 @@
     color-mix(in srgb, var(--dsw-alias-bg-base) 58%, transparent);
 }
 
-.dsp-pill .dsp-pill-icon {
-  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 55%, transparent));
-}
-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .dsp-inline .dsp-glass,
   .dsp-pill {
@@ -719,7 +715,7 @@
   height: 34px;
 }
 
-.dsp-hero-mark svg {
+.dsp-hero-mark img {
   width: 22px;
   height: 22px;
 }

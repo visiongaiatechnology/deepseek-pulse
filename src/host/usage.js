@@ -16,6 +16,8 @@ import {
 import { hasVerifiedCalendarAt, isPeakAt } from '../shared/peak-time.js';
 
 const MAX_ID_LENGTH = 200;
+/** Largest timestamp a JavaScript Date can represent, in epoch milliseconds. */
+export const MAX_DATE_MS = 8_640_000_000_000_000;
 
 function isCount(value) {
   return Number.isSafeInteger(value) && value >= 0;
@@ -59,6 +61,16 @@ function finalStreamUsage(stream) {
     }
   }
   return undefined;
+}
+
+/** Whether a durable assistant stream reached its finish chunk. */
+export function streamHasFinishChunk(stream) {
+  if (!Array.isArray(stream)) return false;
+  for (let index = stream.length - 1; index >= 0; index -= 1) {
+    const record = stream[index];
+    if (record?.type === 'chunk' && record.chunk?.type === 'finish') return true;
+  }
+  return false;
 }
 
 /** Usage reported by a settled assistant message or a retired attempt. */
@@ -126,7 +138,8 @@ export function contributionFrom({ provider, model, atMs, usage }) {
   if (!isPricedDeepSeekProvider(provider)) return unpriced(usage, 'provider');
   const modelKey = canonicalDeepSeekModel(model);
   if (modelKey === null) return unpriced(usage, 'model');
-  if (!Number.isFinite(atMs) || atMs < DEEPSEEK_TARIFF.effectiveAt) {
+  if (!Number.isFinite(atMs) || atMs > MAX_DATE_MS) return unpriced(usage, 'range');
+  if (atMs < DEEPSEEK_TARIFF.effectiveAt) {
     return unpriced(usage, 'preTariff');
   }
 

@@ -2,12 +2,21 @@
  * Session projection for DeepSeek Pulse.
  *
  * The fold mirrors DSH tokenMeter's replacement rule: a later usage sample for
- * the same (turn, step) replaces the earlier one, while llm/retry-started closes
- * the slot so a retried attempt adds its own usage. Each contribution is priced
- * with the event's timestamp, never with the time of replay.
+ * the same (turn, step) replaces the earlier one, while llm/retry-started or a
+ * finished assistant/attempt closes the slot so the next sample adds its own
+ * usage. Each contribution is priced with the event's timestamp, never with the
+ * time of replay.
  */
 
-import { contributionEquals, contributionFrom, emptyBuckets, routeFromEvent, usageFromEvent } from './usage.js';
+import {
+  MAX_DATE_MS,
+  contributionEquals,
+  contributionFrom,
+  emptyBuckets,
+  routeFromEvent,
+  streamHasFinishChunk,
+  usageFromEvent,
+} from './usage.js';
 import { addContribution, emptyTotals, replaceContribution, totalsAreSafe } from './totals.js';
 import { deepSeekPulseStateSchema, deepSeekPulseViewSchema } from './schemas.js';
 
@@ -57,7 +66,7 @@ export function applyDeepSeekPulseEvent(state, event) {
   if (!Number.isSafeInteger(turn) || turn < 0 || !Number.isSafeInteger(step) || step < 0) {
     return next;
   }
-  if (!Number.isFinite(event.time)) return next;
+  if (!Number.isFinite(event.time) || event.time < 0 || event.time > MAX_DATE_MS) return next;
 
   const contribution = contributionFrom({
     provider: next.route?.provider ?? null,
@@ -68,8 +77,11 @@ export function applyDeepSeekPulseEvent(state, event) {
 
   const previous = next.last;
   const sameSlot = previous !== null && previous.turn === turn && previous.step === step;
+  const closesSlot = event.type === 'assistant/attempt' && streamHasFinishChunk(event.data?.stream);
   if (sameSlot && contributionEquals(previous.contribution, contribution)) {
-    return next;
+    // tokenMeter still closes the replacement slot when the finished attempt
+    // repeats the open sample, so the step's next attempt must add.
+    return closesSlot ? { ...next, last: null } : next;
   }
 
   const totals = sameSlot
@@ -80,7 +92,7 @@ export function applyDeepSeekPulseEvent(state, event) {
   return {
     ...next,
     totals,
-    last: { turn, step, contribution },
+    last: closesSlot ? null : { turn, step, contribution },
   };
 }
 

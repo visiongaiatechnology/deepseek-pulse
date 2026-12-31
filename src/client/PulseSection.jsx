@@ -164,7 +164,7 @@ function TariffTable({ peak, lang, t }) {
   );
 }
 
-export function PulseSection({ useProjection, useSessions, sessionId, refreshProjections, balanceStore, t }) {
+export function PulseSection({ useProjection, useSessions, sessionId, refreshProjections, balanceStore, openDashboard, t }) {
   const [now, setNow] = useState(() => Date.now());
   const { totals, subagents } = useSessionUsage({ useProjection, useSessions, sessionId, refreshProjections });
   const balance = useDeepSeekBalance(balanceStore, totals?.calls ?? 0);
@@ -228,7 +228,7 @@ export function PulseSection({ useProjection, useSessions, sessionId, refreshPro
               {!calendarVerified && <span aria-hidden="true">*</span>}
             </span>
             <span className="dsp-hero-mark" aria-hidden="true">
-              <PulseMark size={26} />
+              <PulseMark size={24} />
             </span>
           </div>
           <div className="dsp-section-kicker">{nextLabel}</div>
@@ -312,6 +312,20 @@ export function PulseSection({ useProjection, useSessions, sessionId, refreshPro
         {hasPriced && <PricedUsage totals={totals} lang={lang} t={t} />}
         {hasPriced && <ModelSplit totals={totals} lang={lang} t={t} />}
         <TariffTable peak={schedule.peak} lang={lang} t={t} />
+        {typeof openDashboard === 'function' && (
+          <button
+            type="button"
+            className="dsp-dashboard-launch dsp-glass"
+            onClick={openDashboard}
+          >
+            <span className="dsp-launch-mark" aria-hidden="true"><PulseMark size={24} /></span>
+            <span className="dsp-launch-copy">
+              <strong>{t('dashboard.open')}</strong>
+              <small>{t('dashboard.guide')}</small>
+            </span>
+            <span className="dsp-launch-arrow" aria-hidden="true">→</span>
+          </button>
+        )}
 
         <footer className="dsp-footer dsp-notes dsp-glass">
           <p>{t('footer.prices', { date: formatCalendarDate(DEEPSEEK_TARIFF.verifiedOn, lang) })}</p>

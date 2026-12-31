@@ -1,9 +1,9 @@
 {
   "name": "@local/deepseek-pulse",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "Shows DeepSeek peak-time status, estimated session costs including cache hits, and remaining balance in the dock and Session panel.",
+  "description": "Shows DeepSeek peak-time status, costs and balance, with a local usage ledger, right-sidebar dashboard, budgets, CSV export and renderable reports.",
   "type": "module",
   "repository": {
     "type": "git",
@@ -17,7 +17,7 @@
     ".": "./index.js",
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./assets/deepseek-pulse-mark.png"
   },
   "files": [
     "index.js",
@@ -25,8 +25,11 @@
     "cordis.patch.yml",
     "src",
     "locale/*.json",
-    "icon.svg",
+    "assets",
     "README.md",
+    "README.de.md",
+    "README.ru.md",
+    "README.zh.md",
     "LICENSE",
     "CHANGELOG.md",
     "SECURITY.md",
@@ -44,8 +47,10 @@
       "platform": "web",
       "immediately": true,
       "inject": [
+        "@deepseek-ai/dsh-api-remotes",
         "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-session-panel"
+        "@deepseek-ai/dsh-client-ui-session-panel",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
       ]
     }
   },

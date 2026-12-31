@@ -32,4 +32,4 @@ jobs:
       - name: Verify committed client is current
         run: git diff --exit-code -- client.js
       - name: Verify package contents can be packed
-        run: pnpm pack --out dist/deepseek-pulse-0.1.0.tgz
+        run: pnpm pack --out dist/deepseek-pulse-ci.tgz

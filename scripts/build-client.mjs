@@ -35,6 +35,7 @@ const result = await build({
   target: ['es2022'],
   jsx: 'automatic',
   minify: true,
+  loader: { '.png': 'dataurl' },
   legalComments: 'none',
   external: ['react', 'react/jsx-runtime'],
   plugins: [minifiedCssText],

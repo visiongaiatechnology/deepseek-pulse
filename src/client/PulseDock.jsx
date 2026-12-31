@@ -59,7 +59,7 @@ export function PulseDock({ useProjection, useSessions, sessionId, refreshProjec
           title={t('pill.hint')}
         >
           <span className="dsp-pill-row">
-            <PulseMark size={14} className="dsp-pill-icon" />
+            <PulseMark size={16} className="dsp-pill-icon" />
             <span className="dsp-status-label">{displayStatus}</span>
             {costText !== null && (
               <>
